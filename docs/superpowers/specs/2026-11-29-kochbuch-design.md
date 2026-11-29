@@ -1,6 +1,6 @@
 # Kochbuch – Design
 
-Stand: 2026-11-29 · Status: Entwurf, wartet auf Freigabe
+Stand: 2026-11-29 · Status: von Robert freigegeben (2026-11-29)
 
 ## 1. Worum es geht (Intent)
 
