@@ -1,0 +1,293 @@
+---
+import Haken from './Haken.astro';
+import Menge from './Menge.astro';
+import Schritte from './Schritte.astro';
+import Icon from '../Icon.astro';
+import { bereitstellListe } from '../../lib/bereitstellen';
+import { BEWERTUNG_NAMEN, kategorieName } from '../../lib/kategorien';
+import { schlagwortName } from '../../lib/schlagworte';
+import { dauer } from '../../lib/format';
+import type { Rezept } from '../../lib/schema';
+
+interface Props { rezept: Rezept; slug: string; }
+const { rezept: r, slug } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const bereit = bereitstellListe(r);
+const zutatenMap = new Map([...bereit.zutaten, ...bereit.gewuerze].map((z) => [z.id, z]));
+const bewertungName = BEWERTUNG_NAMEN[r.bewertung as 1 | 2 | 3 | 4];
+const hatLoeffel = [...zutatenMap.values()].some((z) => /^(tl|el|prise|msp\.?)$/i.test(z.einheit ?? ''));
+const basisLabel = r.basis.art === 'portionen' ? 'Portionen' : `Gewicht ${zutatenMap.get(r.basis.zutat)?.name ?? ''} in g`;
+const daten = {
+  slug,
+  basis: r.basis,
+  zutaten: [...zutatenMap.values()].map(({ anzeigeName, gruppe, ...z }) => z),
+};
+const aufgenommen = r.aufgenommen.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<article class="rezept" data-rezept={slug}>
+  <header class="rezeptkopf">
+    <figure class="rezeptkopf__bild">
+      {r.foto ? (
+        <img src={`${base}${r.foto}`} alt={r.titel} width="1600" height="1200" loading="eager" />
+      ) : (
+        <span class="platzhalter"><Icon name="teller" /><small>Foto folgt</small></span>
+      )}
+    </figure>
+    <div class="rezeptkopf__text">
+      <div class="rezeptkopf__meta">
+        {r.kategorien.map((k, i) => i === 0
+          ? <a class="tag" href={`${base}kategorie/${k}/`}>{kategorieName(k)}</a>
+          : <a class="label" href={`${base}kategorie/${k}/`}>{kategorieName(k)}</a>)}
+      </div>
+      <h1>{r.titel}</h1>
+      <p class="standfirst">{r.beschreibung}</p>
+      <p class="bewertung">
+        <span class="sterne" aria-hidden="true">{'★'.repeat(r.bewertung)}<span class="sterne__leer">{'★'.repeat(4 - r.bewertung)}</span></span>
+        <span>{bewertungName}</span>
+      </p>
+      {r.schlagworte.length > 0 && <p class="label">{r.schlagworte.map(schlagwortName).join(', ')}</p>}
+    </div>
+  </header>
+
+  <dl class="eckdaten" style="margin-top: var(--space-lg)">
+    <div><dt>{r.basis.art === 'portionen' ? 'Portionen' : 'Bezogen auf'}</dt><dd>{r.basis.art === 'portionen' ? r.basis.menge : `${String(r.basis.menge / 1000).replace('.', ',')} kg`}</dd></div>
+    <div><dt>Arbeitszeit</dt><dd>{dauer(r.arbeitszeit)}</dd></div>
+    <div><dt>Gesamtzeit</dt><dd>{dauer(r.gesamtzeit)}</dd></div>
+    <div><dt>Schwierigkeit</dt><dd>{r.schwierigkeit[0].toUpperCase() + r.schwierigkeit.slice(1)}</dd></div>
+  </dl>
+
+  <div class="werkzeuge" data-nicht-drucken>
+    <button type="button" class="btn btn--voll" data-teilen>Teilen</button>
+    <button type="button" class="btn" data-drucken>Drucken</button>
+    <button type="button" class="btn" data-wach aria-pressed="false" hidden>Bildschirm anlassen</button>
+    <button type="button" class="btn" data-zuruecksetzen>Von vorn anfangen</button>
+  </div>
+  <p class="meldung" data-meldung aria-live="polite" data-nicht-drucken></p>
+
+  <section class="abschnitt" id="zutaten">
+    <h2>Zutaten</h2>
+    <div class="well rechner" data-nicht-drucken>
+      <div class="rechner__feld">
+        <label for="rechner-wert">{basisLabel}</label>
+        <div class="rechner__zeile">
+          <button type="button" class="btn btn--rund" data-rechner-minus aria-label="Weniger">−</button>
+          <input id="rechner-wert" type="number" inputmode="numeric" value={r.basis.menge}
+            min={r.basis.art === 'portionen' ? 1 : 100} max={r.basis.art === 'portionen' ? 50 : 10000}
+            step={r.basis.art === 'portionen' ? 1 : 50} data-rechner-wert />
+          <button type="button" class="btn btn--rund" data-rechner-plus aria-label="Mehr">+</button>
+        </div>
+      </div>
+      <button type="button" class="btn" data-rechner-original hidden>Originalmenge</button>
+      {r.skalier_hinweis && <p class="rechner__hinweis" data-skalier-hinweis hidden>{r.skalier_hinweis}</p>}
+    </div>
+    {r.zutaten.map((g) => (
+      <div class="zutaten__gruppe">
+        <h3>{g.gruppe}</h3>
+        <ul class="zutatenliste">
+          {g.eintraege.map((z) => (
+            <li><span><Menge zutat={z} /></span><span>{z.name}{z.hinweis && z.menge !== null ? `, ${z.hinweis}` : ''}</span></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    {hatLoeffel && (
+      <p class="loeffel-legende">Löffelangaben sind gestrichene Messlöffel: 1 TL = 5 ml, 1 EL = 15 ml. Besteck-Löffel sind oft kleiner oder größer, darum steht das Gewicht dahinter. Eine Prise ist so viel, wie zwischen Daumen und Zeigefinger passt.</p>
+    )}
+  </section>
+
+  <section class="abschnitt" id="bereitstellen">
+    <h2>Stell das bereit</h2>
+    <p class="abschnitt__hinweis">Hol alles raus, bevor du anfängst. Tipp jeden Punkt an, wenn er bereitsteht.</p>
+    <div class="bereit-gruppe">
+      <h3>Geräte</h3>
+      <ul class="haken-liste">
+        {bereit.geraete.map((g, i) => <li><Haken id={`b-geraet-${i}`}>{g}</Haken></li>)}
+      </ul>
+    </div>
+    <div class="bereit-gruppe">
+      <h3>Zutaten</h3>
+      <ul class="haken-liste">
+        {bereit.zutaten.map((z) => <li><Haken id={`b-zutat-${z.id}`}><span><Menge zutat={z} /> {z.anzeigeName}</span></Haken></li>)}
+      </ul>
+    </div>
+    {bereit.gewuerze.length > 0 && (
+      <div class="bereit-gruppe">
+        <h3>Gewürze</h3>
+        <ul class="haken-liste">
+          {bereit.gewuerze.map((z) => <li><Haken id={`b-gewuerz-${z.id}`}><span><Menge zutat={z} /> {z.anzeigeName}</span></Haken></li>)}
+        </ul>
+      </div>
+    )}
+    <p class="los">Alles da? Dann legen wir los.</p>
+  </section>
+
+  <section class="abschnitt" id="vorbereiten">
+    <h2>Vorbereiten</h2>
+    <Schritte schritte={r.vorbereiten} zutaten={zutatenMap} praefix="v" />
+  </section>
+
+  <section class="abschnitt" id="schritte">
+    <h2>Schritt für Schritt</h2>
+    <Schritte schritte={r.schritte} zutaten={zutatenMap} praefix="s" nummern />
+  </section>
+
+  <section class="abschnitt" id="fertig">
+    <h2>Fertig, wenn …</h2>
+    <p class="fertig">{r.fertig_wenn}</p>
+  </section>
+
+  <section class="abschnitt" id="tipps">
+    <h2>Tipps &amp; Varianten</h2>
+    {r.tipps.length > 0 ? <ul class="tipps">{r.tipps.map((t) => <li>{t}</li>)}</ul> : <p>Noch keine Tipps notiert.</p>}
+  </section>
+
+  <section class="abschnitt" id="aufwaermen">
+    <h2>Aufwärmen &amp; Aufbewahren</h2>
+    <div class="aufbewahren">
+      <p><strong>Hält sich im Kühlschrank ca. {r.aufbewahren.kuehlschrank_tage} {r.aufbewahren.kuehlschrank_tage === 1 ? 'Tag' : 'Tage'}.</strong></p>
+      <p><strong>Einfrieren:</strong> {r.aufbewahren.einfrierbar ? 'ja' : 'nicht geeignet'}{r.aufbewahren.hinweis ? `. ${r.aufbewahren.hinweis}` : '.'}</p>
+    </div>
+    {r.aufwaermen && (
+      <>
+        <div class="methoden">
+          {r.aufwaermen.ofen && <div><h3>Im Ofen (am besten)</h3><p>{r.aufwaermen.ofen}</p></div>}
+          {r.aufwaermen.mikrowelle && <div><h3>In der Mikrowelle</h3><p>{r.aufwaermen.mikrowelle}</p></div>}
+          {r.aufwaermen.herd && <div><h3>Auf dem Herd</h3><p>{r.aufwaermen.herd}</p></div>}
+        </div>
+        {r.aufwaermen.hinweis && (
+          <p class="hinweis hinweis--achtung" data-hinweis-typ="achtung" style="margin-top: var(--space-md)"><Icon name="achtung" /><span>{r.aufwaermen.hinweis}</span></p>
+        )}
+      </>
+    )}
+  </section>
+
+  <section class="abschnitt" id="koch-check">
+    <h2>Koch-Check</h2>
+    {r.koch_check.length === 0 ? (
+      <p>Keine Korrekturen nötig. Das Original war schon stimmig.</p>
+    ) : (
+      <>
+        <p class="abschnitt__hinweis">Das haben wir gegenüber dem Original geändert, damit es sicher gelingt.</p>
+        <ul class="check-liste">
+          {r.koch_check.map((c) => (
+            <li>
+              <span class="alt">{c.original}</span>
+              <span class="neu">{c.korrektur}</span>
+              <span class="grund">Warum: {c.grund}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+
+  <section class="abschnitt" id="quelle">
+    <h2>Quelle</h2>
+    <p>
+      {r.quelle.typ === 'eigenes' ? 'Eigenes Rezept' : r.quelle.typ === 'youtube' ? 'Nach einem YouTube-Video' : 'Nach einer Webseite'}
+      {r.quelle.url && <>: <a href={r.quelle.url} rel="noopener">{r.quelle.titel ?? r.quelle.url}</a></>}
+      {!r.quelle.url && r.quelle.titel && <>: {r.quelle.titel}</>}
+      . Aufgenommen am {aufgenommen}.
+    </p>
+  </section>
+
+  <script type="application/json" id="rezept-daten" set:html={JSON.stringify(daten)} />
+</article>
+
+<script>
+  import { begrenzeFaktorEingabe, faktorFuer, leseBasisAusUrl, schreibeBasisInUrl, skaliereZutat } from '../../lib/mengen';
+  import type { Basis, Zutat } from '../../lib/schema';
+
+  const datenEl = document.getElementById('rezept-daten');
+  if (datenEl) {
+    const daten = JSON.parse(datenEl.textContent ?? '{}') as { slug: string; basis: Basis; zutaten: Zutat[] };
+    const meldung = document.querySelector<HTMLElement>('[data-meldung]');
+    const sage = (text: string) => { if (meldung) meldung.textContent = text; };
+
+    // Mengenrechner
+    const feld = document.querySelector<HTMLInputElement>('[data-rechner-wert]');
+    const original = document.querySelector<HTMLButtonElement>('[data-rechner-original]');
+    const skalierHinweis = document.querySelector<HTMLElement>('[data-skalier-hinweis]');
+    const schritt = daten.basis.art === 'portionen' ? 1 : 250;
+    let wert = leseBasisAusUrl(daten.basis, location.search);
+
+    const anwenden = () => {
+      const f = faktorFuer(daten.basis, wert);
+      for (const z of daten.zutaten) {
+        const s = skaliereZutat(z, f);
+        document.querySelectorAll<HTMLElement>(`[data-zutat="${z.id}"]`).forEach((el) => { el.textContent = s.anzeige; });
+        document.querySelectorAll<HTMLElement>(`[data-zusatz="${z.id}"]`).forEach((el) => { el.textContent = s.zusatz ?? ''; });
+      }
+      if (feld) feld.value = String(wert);
+      const abweichend = wert !== daten.basis.menge;
+      if (original) original.hidden = !abweichend;
+      if (skalierHinweis) skalierHinweis.hidden = !abweichend;
+      history.replaceState(null, '', schreibeBasisInUrl(daten.basis, wert, new URL(location.href)));
+    };
+    const setze = (roh: string | number) => { wert = begrenzeFaktorEingabe(daten.basis, roh); anwenden(); };
+
+    document.querySelector('[data-rechner-minus]')?.addEventListener('click', () => setze(wert - schritt));
+    document.querySelector('[data-rechner-plus]')?.addEventListener('click', () => setze(wert + schritt));
+    original?.addEventListener('click', () => setze(daten.basis.menge));
+    feld?.addEventListener('change', () => setze(feld.value));
+    feld?.addEventListener('keydown', (e) => { if (e.key === 'Enter') setze(feld.value); });
+    anwenden();
+
+    // Abhaken, Zustand im Browser gemerkt (wenn erlaubt)
+    const schluessel = `kochbuch:${daten.slug}`;
+    const lade = (): string[] => { try { return JSON.parse(localStorage.getItem(schluessel) ?? '[]'); } catch { return []; } };
+    const speichere = (ids: string[]) => { try { localStorage.setItem(schluessel, JSON.stringify(ids)); } catch { /* privater Modus: nur ohne Speichern */ } };
+    const erledigt = new Set(lade());
+    const haken = document.querySelectorAll<HTMLButtonElement>('[data-abhaken-id]');
+    haken.forEach((b) => {
+      const id = b.dataset.abhakenId!;
+      b.setAttribute('aria-pressed', String(erledigt.has(id)));
+      b.addEventListener('click', () => {
+        const an = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', String(an));
+        if (an) erledigt.add(id); else erledigt.delete(id);
+        speichere([...erledigt]);
+      });
+    });
+    document.querySelector('[data-zuruecksetzen]')?.addEventListener('click', () => {
+      erledigt.clear();
+      haken.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      speichere([]);
+      sage('Alle Haken entfernt. Viel Spaß beim Kochen!');
+    });
+
+    // Teilen
+    document.querySelector('[data-teilen]')?.addEventListener('click', async () => {
+      const titel = document.querySelector('h1')?.textContent ?? 'Rezept';
+      const text = document.querySelector('.standfirst')?.textContent ?? '';
+      const url = location.href;
+      if (navigator.share) {
+        try { await navigator.share({ title: titel, text, url }); } catch { /* abgebrochen */ }
+        return;
+      }
+      try { await navigator.clipboard.writeText(url); sage('Link kopiert. Du kannst ihn jetzt z. B. in WhatsApp einfügen.'); }
+      catch { sage(`Link zum Kopieren: ${url}`); }
+    });
+
+    // Drucken
+    document.querySelector('[data-drucken]')?.addEventListener('click', () => window.print());
+
+    // Bildschirm anlassen
+    const wach = document.querySelector<HTMLButtonElement>('[data-wach]');
+    if (wach && 'wakeLock' in navigator) {
+      wach.hidden = false;
+      let sperre: WakeLockSentinel | null = null;
+      const anfordern = async () => {
+        try { sperre = await navigator.wakeLock.request('screen'); wach.setAttribute('aria-pressed', 'true'); }
+        catch { wach.setAttribute('aria-pressed', 'false'); sage('Bildschirm anlassen geht hier gerade nicht.'); }
+      };
+      wach.addEventListener('click', async () => {
+        if (wach.getAttribute('aria-pressed') === 'true') { await sperre?.release(); sperre = null; wach.setAttribute('aria-pressed', 'false'); }
+        else await anfordern();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && wach.getAttribute('aria-pressed') === 'true') anfordern();
+      });
+    }
+  }
+</script>

@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Basis from '../../layouts/Basis.astro';
+import RezeptAnsicht from '../../components/rezept/RezeptAnsicht.astro';
+
+export async function getStaticPaths() {
+  const rezepte = await getCollection('rezepte');
+  return rezepte.map((e) => ({ params: { slug: e.id }, props: { rezept: e.data } }));
+}
+const { rezept } = Astro.props;
+const { slug } = Astro.params;
+const bild = rezept.foto ?? `og/${rezept.kategorien[0]}.png`;
+---
+<Basis titel={rezept.titel} beschreibung={rezept.beschreibung} bild={bild} typ="article">
+  <div class="container">
+    <RezeptAnsicht rezept={rezept} slug={slug} />
+  </div>
+</Basis>

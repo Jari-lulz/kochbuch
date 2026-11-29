@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/bricolage-grotesque/standard.css';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/source-serif-4/opsz-italic.css';
+import '../styles/global.css';
+
+interface Props {
+  titel: string;
+  beschreibung: string;
+  /** Pfad relativ zur Seite, z. B. "og/fleischgerichte.png" oder "fotos/x.jpg" */
+  bild?: string;
+  typ?: 'website' | 'article';
+}
+const { titel, beschreibung, bild = 'og/kochbuch.png', typ = 'website' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const site = Astro.site!.toString().replace(/\/$/, '');
+const bildUrl = `${site}${base}${bild}`;
+const seitenUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const vollerTitel = titel === 'Kochbuch' ? 'Kochbuch' : `${titel} · Kochbuch`;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{vollerTitel}</title>
+    <meta name="description" content={beschreibung} />
+    <meta property="og:title" content={titel} />
+    <meta property="og:description" content={beschreibung} />
+    <meta property="og:image" content={bildUrl} />
+    <meta property="og:url" content={seitenUrl} />
+    <meta property="og:type" content={typ} />
+    <meta property="og:locale" content="de_DE" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <link rel="icon" href={`${base}icons/icon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}icons/apple-touch-icon.png`} />
+    <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#221e19" media="(prefers-color-scheme: dark)" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <header class="kopf">
+      <div class="container container--weit kopf__innen">
+        <a class="wortmarke" href={base}>Kochbuch</a>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="fuss">
+      <div class="container container--weit">
+        <p>Nur Rezepte, die wir nachgekocht haben und richtig gut finden.</p>
+      </div>
+    </footer>
+  </body>
+</html>

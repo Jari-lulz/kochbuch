@@ -1,0 +1,8 @@
+---
+interface Props { id: string; }
+const { id } = Astro.props;
+---
+<button type="button" class="haken" data-abhaken-id={id} aria-pressed="false">
+  <span class="haken__kasten" aria-hidden="true">✓</span>
+  <span class="haken__text"><slot /></span>
+</button>

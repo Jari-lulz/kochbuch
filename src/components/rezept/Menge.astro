@@ -1,0 +1,8 @@
+---
+import { skaliereZutat } from '../../lib/mengen';
+import type { Zutat } from '../../lib/schema';
+interface Props { zutat: Zutat; }
+const { zutat } = Astro.props;
+const s = skaliereZutat(zutat, 1);
+---
+<span class="menge" data-zutat={zutat.id}>{s.anzeige}</span>{s.zusatz && <span class="zusatz" data-zusatz={zutat.id}>{s.zusatz}</span>}

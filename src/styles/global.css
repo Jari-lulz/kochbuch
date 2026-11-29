@@ -1,0 +1,176 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: Editorial (deal 1/3, seed familienkochbuch-rezepte-handy-neben-52ed·a56c3948·2026-11-29·r0)
+ * nav: top bar, wordmark only · signature: the cooking sheet, steps you tick off with their quantities beside them · states: empty search, no script, storage blocked, print
+ * axes: light/display-condensed/chromatic-green · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the phone kitchen use pushes type up a step from the app scale; done on purpose, body 18px, controls 48px */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  --text-display: 2.4rem;
+  --text-display-s: 1.6rem;
+  --text-section: 1.75rem;
+  --text-title: 1.2rem;
+  --text-lead: 1.2rem;
+  --measure: 46rem;
+}
+
+body { font-size: 1.125rem; color: var(--color-ink-2); font-optical-sizing: auto; font-variant-numeric: oldstyle-nums; }
+h1, h2, h3 { font-variation-settings: "wdth" 75, "opsz" 96; font-stretch: 75%; color: var(--color-ink); font-variant-numeric: lining-nums tabular-nums; }
+h1 { font-size: var(--text-display); line-height: 0.95; max-width: 18ch; }
+small, figcaption, th, nav, label, legend, .btn, .tag, .label {
+  font-family: var(--font-display); font-weight: 500; font-variation-settings: "opsz" 12;
+}
+a { text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+a:hover { text-decoration-color: var(--color-accent); }
+
+.container { max-width: var(--measure); }
+.container--weit { max-width: 72rem; }
+
+/* Kopfzeile */
+.kopf { border-bottom: var(--rule-heavy) solid var(--color-ink); }
+.kopf__innen { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 64px; }
+.wortmarke { font: var(--display-weight) 1.6rem/1 var(--font-display); font-variation-settings: "wdth" 75, "opsz" 96; font-stretch: 75%; color: var(--color-ink); text-decoration: none; letter-spacing: var(--tracking-display); }
+.wortmarke:hover { color: var(--color-ink-2); }
+main { padding-block: var(--space-xl) var(--space-3xl); }
+
+/* Knöpfe, acht Zustände */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid var(--color-ink); border-radius: 0; background: none; color: var(--color-ink); font-size: var(--text-md); line-height: 1; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-paper-2); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.btn--voll { background: var(--color-ink); color: var(--color-paper); }
+.btn--voll:hover { background: var(--color-ink-2); }
+.btn--rund { min-width: 48px; padding: 0; font-size: 1.4rem; }
+.tag { display: inline-block; background: var(--color-accent); color: var(--color-accent-ink); padding: var(--space-3xs) var(--space-xs); font-size: var(--text-sm); }
+.label { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* Abschnitte */
+.abschnitt { margin-top: var(--space-2xl); border-top: var(--rule-heavy) solid var(--color-ink); padding-top: var(--space-md); }
+.abschnitt > h2 { margin-bottom: var(--space-md); }
+.abschnitt__hinweis { color: var(--color-muted); font-size: 1rem; margin-bottom: var(--space-md); }
+.well { background: var(--color-paper-2); border-top: var(--rule-hair) solid var(--color-rule-2); padding: var(--space-md); }
+
+/* Rezeptkopf */
+.rezeptkopf { display: grid; gap: var(--space-lg); }
+.rezeptkopf__bild { aspect-ratio: 4 / 3; margin: 0; display: grid; place-items: center; background: var(--color-paper-2); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.rezeptkopf__bild > img { width: 100%; height: 100%; object-fit: cover; outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+.platzhalter { display: grid; justify-items: center; gap: var(--space-xs); color: var(--color-muted); }
+.platzhalter svg { width: 72px; height: 72px; stroke: currentColor; }
+.rezeptkopf__meta { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); align-items: center; }
+.standfirst { font: 400 var(--text-lead)/1.4 var(--font-body); color: var(--color-ink); max-width: 40ch; }
+.bewertung { display: inline-flex; align-items: center; gap: var(--space-xs); font-family: var(--font-display); font-weight: 500; font-variation-settings: "opsz" 12; color: var(--color-ink); }
+.sterne { color: var(--color-accent); letter-spacing: 0.08em; font-size: 1.1rem; }
+.sterne__leer { color: var(--color-rule); }
+
+/* Eckdaten */
+.eckdaten { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); margin: 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.eckdaten > div { padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.eckdaten dt { font-family: var(--font-display); font-variation-settings: "opsz" 12; font-size: var(--text-sm); color: var(--color-muted); }
+.eckdaten dd { margin: 0; font: var(--display-weight) 1.4rem/1.1 var(--font-display); font-variation-settings: "wdth" 75, "opsz" 96; font-stretch: 75%; color: var(--color-ink); font-variant-numeric: lining-nums tabular-nums; }
+
+/* Mengenrechner */
+.rechner { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-sm) var(--space-md); }
+.rechner__feld { display: grid; gap: var(--space-2xs); }
+.rechner__zeile { display: flex; align-items: stretch; }
+.rechner input { width: 6.5rem; min-height: 52px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); border-inline: 0; border-radius: 0; background: var(--color-paper); color: var(--color-ink); text-align: center; font: var(--display-weight) 1.4rem/1 var(--font-display); font-variation-settings: "wdth" 75; font-variant-numeric: lining-nums tabular-nums; }
+.rechner input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; border-color: var(--color-ink); }
+.rechner .btn--rund { min-height: 52px; min-width: 52px; }
+.rechner__hinweis { flex-basis: 100%; color: var(--color-ink); font-size: 1rem; border-left: var(--rule-heavy) solid var(--color-accent); padding-left: var(--space-sm); }
+
+/* Zutaten */
+.zutaten__gruppe + .zutaten__gruppe { margin-top: var(--space-lg); }
+.zutaten__gruppe h3 { margin-bottom: var(--space-xs); }
+.zutatenliste { list-style: none; margin: 0; padding: 0; }
+.zutatenliste li { display: grid; grid-template-columns: minmax(6.5rem, 34%) minmax(0, 1fr); gap: var(--space-md); padding: var(--space-xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.menge { font-family: var(--font-display); font-weight: 600; font-variation-settings: "opsz" 12; color: var(--color-ink); font-variant-numeric: lining-nums tabular-nums; }
+.zusatz { display: block; font-family: var(--font-display); font-variation-settings: "opsz" 12; font-size: var(--text-sm); color: var(--color-muted); font-weight: 400; }
+.loeffel-legende { margin-top: var(--space-md); font-size: 1rem; color: var(--color-muted); max-width: 60ch; }
+
+/* Abhak-Listen */
+.haken-liste { list-style: none; margin: 0; padding: 0; counter-reset: schritt; }
+.haken-liste > li { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.haken { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--space-sm); align-items: start; width: 100%; min-height: 56px; padding: var(--space-sm) 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.haken:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.haken__kasten { display: grid; place-items: center; width: 32px; height: 32px; margin: 2px 6px; border: 2px solid var(--color-ink); color: transparent; font: 700 1.1rem/1 var(--font-display); transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.haken:hover .haken__kasten { background: var(--color-paper-2); }
+.haken[aria-pressed="true"] .haken__kasten { background: var(--color-ink); color: var(--color-paper); }
+.haken[aria-pressed="true"] .haken__text { color: var(--color-muted); text-decoration: line-through; text-decoration-color: var(--color-rule-2); }
+.haken__text { display: grid; gap: var(--space-2xs); }
+.haken__nummer { font-family: var(--font-display); font-variation-settings: "opsz" 12; font-size: var(--text-sm); color: var(--color-muted); }
+.schritt-zutaten { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); font-size: 1rem; }
+.schritt-zutaten .menge { font-weight: 600; }
+.bereit-gruppe + .bereit-gruppe { margin-top: var(--space-lg); }
+.bereit-gruppe h3 { margin-bottom: var(--space-2xs); }
+.los { margin-top: var(--space-lg); font: var(--display-weight) var(--text-display-s)/1.1 var(--font-display); font-variation-settings: "wdth" 75, "opsz" 96; font-stretch: 75%; color: var(--color-ink); }
+
+/* Hinweise im Ablauf */
+.hinweis { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-sm); align-items: center; padding: var(--space-sm) var(--space-md); margin: var(--space-xs) 0; color: var(--color-ink); font-family: var(--font-display); font-weight: 600; font-variation-settings: "opsz" 12; font-size: 1.1rem; }
+.hinweis svg { width: 28px; height: 28px; stroke: currentColor; }
+.hinweis--ofen, .hinweis--zeit, .hinweis--info { background: var(--color-paper-2); border-left: var(--rule-heavy) solid var(--color-ink); }
+.hinweis--achtung { background: var(--color-warn-bg); border-left: var(--rule-heavy) solid var(--color-warn); }
+
+/* Fertig, Tipps, Aufwärmen, Koch-Check */
+.fertig { font: 400 var(--text-lead)/1.4 var(--font-body); color: var(--color-ink); }
+.tipps { margin: 0; padding-left: 1.2em; }
+.tipps li + li { margin-top: var(--space-xs); }
+.methoden { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
+.methoden h3 { margin-bottom: var(--space-2xs); }
+.aufbewahren { display: grid; gap: var(--space-xs); margin-bottom: var(--space-lg); }
+.aufbewahren strong { color: var(--color-ink); font-weight: 600; }
+.check-liste { list-style: none; margin: 0; padding: 0; }
+.check-liste li { padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); display: grid; gap: var(--space-2xs); }
+.check-liste .alt { color: var(--color-muted); text-decoration: line-through; text-decoration-color: var(--color-rule-2); }
+.check-liste .neu { color: var(--color-ink); }
+.check-liste .grund { font-size: 1rem; }
+
+/* Werkzeugleiste */
+.werkzeuge { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-lg); }
+.meldung { min-height: 1.5em; font-size: 1rem; color: var(--color-ink); }
+
+/* Startseite */
+.suche { display: grid; gap: var(--space-sm); }
+.suche__feld { display: grid; gap: var(--space-2xs); }
+.suche input[type="search"], .suche select { width: 100%; min-height: 52px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); border-radius: 0; background: var(--color-paper); color: var(--color-ink); font-size: 1.1rem; }
+.suche input[type="search"]:focus-visible, .suche select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; border-color: var(--color-ink); }
+.suche__filter { display: grid; gap: var(--space-sm); grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); }
+.kacheln { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); border-top: var(--rule-hair) solid var(--color-rule); }
+.kacheln a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); min-height: 56px; padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--color-rule); text-decoration: none; color: var(--color-ink); font: var(--display-weight) 1.3rem/1.1 var(--font-display); font-variation-settings: "wdth" 75, "opsz" 96; font-stretch: 75%; }
+.kacheln a:hover { color: var(--color-accent); }
+.kacheln .anzahl { font-weight: 500; font-variation-settings: "opsz" 12; font-size: var(--text-sm); color: var(--color-muted); font-stretch: 100%; }
+.karten { list-style: none; margin: 0; padding: 0; }
+.karte { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: var(--space-md); align-items: center; padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); text-decoration: none; color: inherit; }
+.karte:hover h3 { color: var(--color-accent); }
+.karte h3 { font-size: 1.6rem; line-height: 1; transition: color var(--dur-short) var(--ease-out); }
+.karte__text { display: grid; gap: var(--space-2xs); }
+.karte__bild { aspect-ratio: 1; display: grid; place-items: center; background: var(--color-paper-2); color: var(--color-muted); }
+.karte__bild img { width: 100%; height: 100%; object-fit: cover; }
+.karte__bild svg { width: 40px; height: 40px; stroke: currentColor; }
+.leer { padding: var(--space-xl) 0; color: var(--color-ink); font-size: var(--text-lead); }
+.fuss { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-lg); color: var(--color-muted); font-size: 1rem; }
+
+@media (min-width: 48rem) {
+  :root { --text-display: 3.6rem; --text-section: 2rem; }
+  .rezeptkopf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+  .karte { grid-template-columns: minmax(0, 1fr) 120px; }
+}
+
+/* Druckansicht */
+@media print {
+  :root { --color-paper: #fff; --color-paper-2: #fff; --color-ink: #000; --color-ink-2: #000; --color-muted: #444; --color-rule: #bbb; --color-rule-2: #888; --color-warn-bg: #fff; }
+  [data-nicht-drucken], .kopf nav, .fuss { display: none !important; }
+  body { font-size: 11pt; }
+  main { padding: 0; }
+  .container { max-width: none; padding: 0; }
+  .rezeptkopf__bild:not(:has(img)) { display: none; }
+  .abschnitt { margin-top: 14pt; break-inside: avoid-page; }
+  .haken { min-height: 0; padding: 3pt 0; }
+  .haken__kasten { width: 12pt; height: 12pt; border-width: 1px; }
+  .haken[aria-pressed="true"] .haken__text { color: inherit; text-decoration: none; }
+  .haken-liste > li, .zutatenliste li { break-inside: avoid; }
+  a { text-decoration: none; }
+}
+.schritt-zutaten .zusatz { display: inline; margin-left: var(--space-2xs); }
+.schritt-zutaten .zusatz::before { content: "("; } .schritt-zutaten .zusatz::after { content: ")"; }
+.zutatenliste .zusatz:empty, .schritt-zutaten .zusatz:empty { display: none; }
