@@ -3,6 +3,7 @@ import RezeptKarte from './RezeptKarte.astro';
 import { KATEGORIEN, BEWERTUNG_NAMEN } from '../lib/kategorien';
 import { SCHLAGWORTE } from '../lib/schlagworte';
 import { baueSuchEintrag, filtere } from '../lib/suche';
+import { jsonFuerSkript } from '../lib/format';
 import type { Rezept } from '../lib/schema';
 
 interface Props { rezepte: { slug: string; rezept: Rezept }[]; }
@@ -79,7 +80,7 @@ const genutzteSchlagworte = SCHLAGWORTE.filter((s) => rezepte.some((e) => e.reze
     </section>
   )}
 
-  <script type="application/json" id="suchindex" set:html={JSON.stringify(index)} />
+  <script type="application/json" id="suchindex" set:html={jsonFuerSkript(index)} />
 </div>
 
 <script>

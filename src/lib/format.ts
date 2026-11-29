@@ -6,6 +6,11 @@ export function dauer(minuten: number): string {
   return m ? `${h} Std. ${m} Min.` : `${h} Std.`;
 }
 
+/** JSON für einen <script>-Block: "<" wird maskiert, damit Rezepttext den Block nicht beenden kann. */
+export function jsonFuerSkript(daten: unknown): string {
+  return JSON.stringify(daten).replace(/</g, '\\u003c');
+}
+
 const NBSP = ' ';
 const ZAHL_EINHEIT =
   /(\d) (°C|Grad|Minuten|Minute|Min\.|Stunden|Stunde|Std\.|Sekunden|cm|mm|kg|g|ml|l|TL|EL|Watt|W|%)(?!\p{L})/gu;

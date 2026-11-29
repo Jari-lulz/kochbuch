@@ -68,7 +68,7 @@ export const rezeptSchema = z
     koch_check: z.array(z.object({ original: text, korrektur: text, grund: text })).default([]),
     quelle: z.object({
       typ: z.enum(['youtube', 'web', 'eigenes']),
-      url: z.string().url().optional(),
+      url: z.string().url().regex(/^https?:\/\//, 'Nur http- oder https-Links').optional(),
       titel: z.string().optional(),
     }),
     aufgenommen: z.coerce.date(),

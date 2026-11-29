@@ -82,3 +82,14 @@ test('Mobil ohne horizontales Scrollen', async ({ page }) => {
     expect(breite[0]).toBeLessThanOrEqual(breite[1]);
   }
 });
+
+test('kaputter Speicherinhalt legt die Seite nicht lahm', async ({ page }) => {
+  const fehler: string[] = [];
+  page.on('pageerror', (e) => fehler.push(e.message));
+  await page.addInitScript(() => localStorage.setItem('kochbuch:krustenbraten', '{}'));
+  await page.goto(REZEPT);
+  const haken = page.locator('[data-abhaken-id="v-0"]');
+  await haken.click();
+  await expect(haken).toHaveAttribute('aria-pressed', 'true');
+  expect(fehler).toEqual([]);
+});

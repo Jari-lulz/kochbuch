@@ -131,3 +131,14 @@ describe('Grammangabe bei Löffel und Prise', () => {
     expect(skaliereZutat(z({ menge: 200, einheit: 'g' }), 1).zusatz).toBeNull();
   });
 });
+
+describe('Originalmenge außerhalb des Rasters', () => {
+  const krumm: Basis = { art: 'gewicht', menge: 680, einheit: 'g', zutat: 'x' };
+  const viele: Basis = { art: 'portionen', menge: 60 };
+  test('Originalwert bleibt erhalten', () => {
+    expect(begrenzeFaktorEingabe(krumm, 680)).toBe(680);
+    expect(begrenzeFaktorEingabe(krumm, '680')).toBe(680);
+    expect(begrenzeFaktorEingabe(viele, 60)).toBe(60);
+    expect(leseBasisAusUrl(krumm, '?gewicht=680')).toBe(680);
+  });
+});

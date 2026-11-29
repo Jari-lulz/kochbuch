@@ -6,7 +6,7 @@ import Icon from '../Icon.astro';
 import { bereitstellListe } from '../../lib/bereitstellen';
 import { BEWERTUNG_NAMEN, kategorieName } from '../../lib/kategorien';
 import { schlagwortName } from '../../lib/schlagworte';
-import { dauer, schuetzeEinheiten as sz } from '../../lib/format';
+import { dauer, jsonFuerSkript, schuetzeEinheiten as sz } from '../../lib/format';
 import type { Rezept } from '../../lib/schema';
 
 interface Props { rezept: Rezept; slug: string; }
@@ -191,7 +191,7 @@ const aufgenommen = r.aufgenommen.toLocaleDateString('de-DE', { day: 'numeric', 
     </p>
   </section>
 
-  <script type="application/json" id="rezept-daten" set:html={JSON.stringify(daten)} />
+  <script type="application/json" id="rezept-daten" set:html={jsonFuerSkript(daten)} />
 </article>
 
 <script>
@@ -235,7 +235,7 @@ const aufgenommen = r.aufgenommen.toLocaleDateString('de-DE', { day: 'numeric', 
 
     // Abhaken, Zustand im Browser gemerkt (wenn erlaubt)
     const schluessel = `kochbuch:${daten.slug}`;
-    const lade = (): string[] => { try { return JSON.parse(localStorage.getItem(schluessel) ?? '[]'); } catch { return []; } };
+    const lade = (): string[] => { try { const x = JSON.parse(localStorage.getItem(schluessel) ?? '[]'); return Array.isArray(x) ? x.filter((v) => typeof v === 'string') : []; } catch { return []; } };
     const speichere = (ids: string[]) => { try { localStorage.setItem(schluessel, JSON.stringify(ids)); } catch { /* privater Modus: nur ohne Speichern */ } };
     const erledigt = new Set(lade());
     const haken = document.querySelectorAll<HTMLButtonElement>('[data-abhaken-id]');

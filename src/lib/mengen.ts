@@ -133,7 +133,7 @@ function alsZahl(roh: string | number): number {
 /** Begrenzt eine Nutzereingabe auf erlaubte Werte; Unlesbares ergibt die Originalmenge. */
 export function begrenzeFaktorEingabe(basis: Basis, roh: string | number): number {
   const n = alsZahl(roh);
-  if (!Number.isFinite(n)) return basis.menge;
+  if (!Number.isFinite(n) || n === basis.menge) return basis.menge;
   const g = GRENZEN[basis.art];
   const gerundet = Math.round(n / g.schritt) * g.schritt;
   return Math.min(g.max, Math.max(g.min, gerundet));

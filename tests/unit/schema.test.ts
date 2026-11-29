@@ -105,3 +105,12 @@ describe('gramm-Pflicht', () => {
     expect(fehlerText(r)).toContain('salz');
   });
 });
+
+describe('Quellen-URL', () => {
+  test('nur http und https erlaubt', () => {
+    const r = { ...rezeptMinimal(), quelle: { typ: 'web', url: 'javascript:alert(1)' } };
+    expect(rezeptSchema.safeParse(r).success).toBe(false);
+    const ok = { ...rezeptMinimal(), quelle: { typ: 'web', url: 'https://example.org/rezept' } };
+    expect(rezeptSchema.safeParse(ok).success).toBe(true);
+  });
+});
