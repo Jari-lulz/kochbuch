@@ -10,9 +10,13 @@ export const zutatSchema = z.object({
   einheit: z.string().optional(),
   name: text,
   hinweis: z.string().optional(),
+  /** Gewicht der Originalmenge in Gramm; Pflicht bei TL, EL, Prise, Msp. */
+  gramm: z.number().positive().optional(),
   gewuerz: z.boolean().optional(),
   teilbar: z.boolean().optional(),
 });
+
+export const GRAMM_PFLICHT_EINHEITEN = ['tl', 'el', 'prise', 'prisen', 'msp', 'msp.'];
 
 export const schrittSchema = z
   .object({
@@ -77,6 +81,9 @@ export const rezeptSchema = z
         ctx.addIssue({ code: 'custom', path: ['zutaten'], message: `Zutaten-ID "${zt.id}" ist doppelt vergeben` });
       }
       ids.add(zt.id);
+      if (zt.menge !== null && GRAMM_PFLICHT_EINHEITEN.includes((zt.einheit ?? '').toLowerCase()) && !zt.gramm) {
+        ctx.addIssue({ code: 'custom', path: ['zutaten'], message: `Zutat "${zt.id}" braucht eine Grammangabe (gramm)` });
+      }
     }
     const benutzt = new Set<string>();
     const pruefe = (liste: { zutaten?: string[] }[], feld: 'vorbereiten' | 'schritte') =>

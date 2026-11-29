@@ -150,6 +150,7 @@ Fleischgerichte · Geflügel · Fisch & Meeresfrüchte · Vegetarische Hauptgeri
   - TL/EL/Tasse: auf ¼ als Bruch (¼, ½, ¾, 1 ¼ …).
   - „Prise“, „nach Geschmack“, Mengen `null`: nicht skaliert.
   - Großes Gewicht ab 1000 g als kg anzeigen.
+- **Grammangabe bei Löffeln und Prisen** (Nachtrag Robert, 2026-11-29): Jede Zutat in TL, EL, Prise oder Msp. trägt ein Feld `gramm` (Gewicht der Originalmenge, je Zutat, weil 1 TL Salz ≈ 5–6 g, 1 TL Paprika ≈ 2–3 g wiegt). Angezeigt als „1 TL (ca. 6 g)“, skaliert mit. Pflicht per Schema. Auf jeder Rezeptseite steht einmal die Erklärung: „Löffelangaben sind gestrichene Messlöffel: 1 TL = 5 ml, 1 EL = 15 ml. Besteck-Löffel sind oft kleiner oder größer, darum steht das Gewicht dahinter. Eine Prise ist so viel, wie zwischen Daumen und Zeigefinger passt.“
 - Optionaler `skalier_hinweis` pro Rezept (z. B. „bei doppelter Menge größeren Bräter, Garzeit nach Kerntemperatur“), angezeigt, sobald vom Original abgewichen wird.
 - Gewählte Menge wird in der URL gemerkt (`?portionen=6`), damit geteilte Links die Menge mitnehmen.
 

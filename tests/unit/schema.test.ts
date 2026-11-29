@@ -97,3 +97,11 @@ describe('kategorien', () => {
     expect(kategorieName('sossen-dips')).toBe('Soßen, Dips & Dressings');
   });
 });
+
+describe('gramm-Pflicht', () => {
+  test('TL, EL, Prise und Msp. brauchen eine Grammangabe', () => {
+    const r = rezeptMinimal();
+    delete r.zutaten[0].eintraege[1].gramm;
+    expect(fehlerText(r)).toContain('salz');
+  });
+});

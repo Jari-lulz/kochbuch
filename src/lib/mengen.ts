@@ -67,7 +67,26 @@ function gewichtSchritt(wert: number): number {
   return 50;
 }
 
-export function skaliereZutat(z: Zutat, faktor: number): { menge: number | null; einheit: string; anzeige: string } {
+function grammText(gramm: number): string {
+  const g = gramm < 10 ? Math.round(gramm * 10) / 10 : Math.round(gramm);
+  return `ca. ${zahl(Math.max(0.1, g))} g`;
+}
+
+export type SkalierteZutat = {
+  menge: number | null;
+  einheit: string;
+  anzeige: string;
+  /** z. B. "ca. 6 g" bei Löffel- und Prisenangaben, sonst null */
+  zusatz: string | null;
+};
+
+export function skaliereZutat(z: Zutat, faktor: number): SkalierteZutat {
+  const r = skaliereOhneZusatz(z, faktor);
+  const zusatz = z.gramm && z.menge && r.menge !== null ? grammText(z.gramm * (r.menge / z.menge)) : null;
+  return { ...r, zusatz };
+}
+
+function skaliereOhneZusatz(z: Zutat, faktor: number): Omit<SkalierteZutat, 'zusatz'> {
   const einheit = z.einheit ?? '';
   const e = einheit.toLowerCase();
   if (z.menge === null || NICHT_SKALIEREN.has(e)) {

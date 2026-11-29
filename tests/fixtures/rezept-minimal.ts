@@ -16,7 +16,7 @@ export function rezeptMinimal(): Record<string, any> {
         gruppe: 'Für die Suppe',
         eintraege: [
           { id: 'kartoffeln', menge: 800, einheit: 'g', name: 'mehligkochende Kartoffeln' },
-          { id: 'salz', menge: 1, einheit: 'TL', name: 'Salz', gewuerz: true },
+          { id: 'salz', menge: 1, einheit: 'TL', name: 'Salz', gramm: 6, gewuerz: true },
         ],
       },
     ],

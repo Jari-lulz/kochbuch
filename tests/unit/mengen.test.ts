@@ -114,3 +114,20 @@ describe('URL', () => {
     expect(schreibeBasisInUrl(gewicht1500, 2000, new URL('https://x.de/')).searchParams.get('gewicht')).toBe('2000');
   });
 });
+
+describe('Grammangabe bei Löffel und Prise', () => {
+  test('TL mit gramm zeigt Zusatz, skaliert mit gerundeter Löffelmenge', () => {
+    const r = skaliereZutat(z({ menge: 1, einheit: 'TL', name: 'Salz', gramm: 6 }), 2);
+    expect(r.anzeige).toBe('2 TL');
+    expect(r.zusatz).toBe('ca. 12 g');
+    expect(skaliereZutat(z({ menge: 1, einheit: 'TL', gramm: 6 }), 0.833).zusatz).toBe('ca. 4,5 g');
+  });
+  test('Prise bleibt unskaliert, Zusatz mit Dezimalstelle', () => {
+    const r = skaliereZutat(z({ menge: 1, einheit: 'Prise', gramm: 0.3 }), 4);
+    expect(r.anzeige).toBe('1 Prise');
+    expect(r.zusatz).toBe('ca. 0,3 g');
+  });
+  test('ohne gramm kein Zusatz', () => {
+    expect(skaliereZutat(z({ menge: 200, einheit: 'g' }), 1).zusatz).toBeNull();
+  });
+});
