@@ -91,6 +91,15 @@ const genutzteSchlagworte = SCHLAGWORTE.filter((s) => rezepte.some((e) => e.reze
     </section>
   )}
 
+    <section class="abschnitt" aria-labelledby="sichern-titel">
+      <h2 id="sichern-titel">Kochbuch sichern</h2>
+      <p class="abschnitt__hinweis">Zum Ausdrucken oder Aufbewahren, zum Beispiel bei einem Umzug. Jedes einzelne Rezept hat zusätzlich einen eigenen PDF-Knopf.</p>
+      <div class="sichern">
+        <a class="btn btn--akzent" href={`${base}pdf/kochbuch.pdf`} download="kochbuch.pdf">Gesamtes Kochbuch als PDF</a>
+        <a class="btn" href={`${base}gesamt/`}>Gesamtansicht zum Drucken</a>
+        <a class="btn" href="https://github.com/Jari-lulz/kochbuch/archive/refs/heads/main.zip">Alle Daten als ZIP</a>
+      </div>
+    </section>
   </div>
 
   <Eingang />

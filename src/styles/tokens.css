@@ -8,19 +8,21 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  /* Palette (vom Besitzer vorgegeben): zwei Grautöne als Fundament, Schwarz, Blau, Orange als Akzente */
-  --pal-schwarz: #0A0C12; --pal-blau: #023661; --pal-dunkelgrau: #3F3A42; --pal-grau: #76828E; --pal-orange: #DB5227;
-  --color-paper: var(--pal-dunkelgrau);
-  --color-paper-2: color-mix(in oklab, var(--pal-dunkelgrau) 88%, var(--pal-grau));
-  --color-paper-3: color-mix(in oklab, var(--pal-dunkelgrau) 75%, var(--pal-grau));
-  --color-surface: var(--pal-grau); --color-surface-ink: var(--pal-schwarz);
-  --color-ink: #F3F2F4; --color-ink-2: #E4E6EA; --color-muted: #C9CFD5;
-  --color-rule: color-mix(in oklab, var(--pal-grau) 55%, var(--pal-dunkelgrau)); --color-rule-2: var(--pal-grau);
+  /* Palette (vom Besitzer vorgegeben): Dunkelgrün als Grund, Petrol für Flächen, Braun für Bänder, Orange und Rost als Akzente, Schwarz für Kopf/Fuß */
+  --pal-teal: #306D64; --pal-gruen: #04332D; --pal-schwarz: #040606; --pal-braun: #4C1507; --pal-rost: #B53F0D; --pal-orange: #D77428;
+  --pal-hell: #F4EFE8; --pal-sand: #D9CFC2;
+  --color-paper: var(--pal-gruen);
+  --color-paper-2: color-mix(in oklab, var(--pal-gruen) 85%, var(--pal-teal));
+  --color-paper-3: color-mix(in oklab, var(--pal-gruen) 70%, var(--pal-teal));
+  --color-surface: var(--pal-teal); --color-surface-ink: var(--pal-hell);
+  --color-feld: var(--pal-hell); --color-feld-ink: var(--pal-schwarz);
+  --color-ink: var(--pal-hell); --color-ink-2: var(--pal-hell); --color-muted: var(--pal-sand);
+  --color-rule: color-mix(in oklab, var(--pal-teal) 60%, var(--pal-gruen)); --color-rule-2: var(--pal-teal);
   --color-heavy: var(--pal-schwarz);
   --color-accent: var(--pal-orange); --color-accent-ink: var(--pal-schwarz);
-  --color-band: var(--pal-blau); --color-band-ink: #F3F2F4;
-  --color-focus: #F3F2F4;
-  --color-warn: var(--pal-orange); --color-warn-bg: var(--pal-orange); --color-warn-ink: var(--pal-schwarz);
+  --color-band: var(--pal-braun); --color-band-ink: var(--pal-hell);
+  --color-focus: var(--pal-orange);
+  --color-warn: var(--pal-rost); --color-warn-bg: var(--pal-rost); --color-warn-ink: var(--pal-hell);
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif; --font-body: "Source Serif 4 Variable", ui-serif, Georgia, serif;
   --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-heavy: 4px; --shadow-card: none;
   --tracking-display: -0.012em; --display-weight: 800;

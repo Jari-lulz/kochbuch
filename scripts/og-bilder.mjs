@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const quelle = await readFile(new URL('../src/lib/kategorien.ts', import.meta.url), 'utf8');
 const kategorien = [...quelle.matchAll(/\{ slug: '([^']+)', name: '([^']+)' \}/g)].map((m) => ({ slug: m[1], name: m[2] }));
 
-const PAPIER = '#f7f4ee', TINTE = '#1d1c24', GRUEN = '#2f8f5b', GRAU = '#6f6a62';
+const PAPIER = '#04332D', TINTE = '#F4EFE8', GRUEN = '#D77428', GRAU = '#D9CFC2';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 function og(titel, unterzeile) {

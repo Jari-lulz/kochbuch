@@ -22,6 +22,17 @@ export function pruefeRezeptLink(roh: string): LinkPruefung {
   return { ok: true, url: u.toString(), art: youtube ? 'YouTube' : 'Webseite' };
 }
 
+export const LOESCH_LABEL = 'rezept-loeschen';
+
+/** Vorausgefüllter Lösch-Auftrag für ein Rezept; erledigt wird er bei „Aufträge abholen“. */
+export function loeschLink(slug: string, titel: string): string {
+  const ziel = new URL(`${EINGANG_REPO}/issues/new`);
+  ziel.searchParams.set('labels', LOESCH_LABEL);
+  ziel.searchParams.set('title', `Löschen: ${titel}`);
+  ziel.searchParams.set('body', [`rezept: ${slug}`, '', 'Bitte dieses Rezept aus dem Kochbuch entfernen.'].join('\n'));
+  return ziel.toString();
+}
+
 export function eingangsLink(url: string, art: 'YouTube' | 'Webseite', notiz: string): string {
   const host = new URL(url).hostname.replace(/^www\./, '');
   const teile = [`Link: ${url}`];

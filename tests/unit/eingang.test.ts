@@ -32,3 +32,14 @@ describe('eingangsLink', () => {
     expect(u.searchParams.get('body')).not.toContain('Notiz');
   });
 });
+
+import { loeschLink } from '../../src/lib/eingang';
+describe('loeschLink', () => {
+  test('baut einen Lösch-Auftrag mit eigenem Label und dem Rezept-Kürzel', () => {
+    const u = new URL(loeschLink('krustenbraten', 'Krustenbraten'));
+    expect(u.origin + u.pathname).toBe('https://github.com/Jari-lulz/kochbuch/issues/new');
+    expect(u.searchParams.get('labels')).toBe('rezept-loeschen');
+    expect(u.searchParams.get('title')).toBe('Löschen: Krustenbraten');
+    expect(u.searchParams.get('body')).toContain('rezept: krustenbraten');
+  });
+});

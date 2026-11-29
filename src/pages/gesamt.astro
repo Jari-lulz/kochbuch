@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Basis from '../layouts/Basis.astro';
+import RezeptAnsicht from '../components/rezept/RezeptAnsicht.astro';
+import { KATEGORIEN, kategorieName } from '../lib/kategorien';
+
+const alle = (await getCollection('rezepte')).map((e) => ({ slug: e.id, rezept: e.data }));
+// Reihenfolge wie ein Kochbuch: nach Hauptkategorie (Reihenfolge der Kategorienliste), dann Titel
+const rang = new Map(KATEGORIEN.map((k, i) => [k.slug, i]));
+const rezepte = alle.sort((a, b) =>
+  (rang.get(a.rezept.kategorien[0]) ?? 99) - (rang.get(b.rezept.kategorien[0]) ?? 99) ||
+  a.rezept.titel.localeCompare(b.rezept.titel, 'de'));
+const stand = new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Basis titel="Gesamtes Kochbuch" beschreibung="Alle Rezepte des Kochbuchs auf einen Blick, zum Drucken und Sichern.">
+  <div class="container gesamt">
+    <header class="gesamt__deckblatt">
+      <h1>Kochbuch</h1>
+      <p class="standfirst">Alle Rezepte, Schritt für Schritt erklärt.</p>
+      <p class="label">{rezepte.length} {rezepte.length === 1 ? 'Rezept' : 'Rezepte'}, Stand {stand}</p>
+    </header>
+    <nav class="gesamt__inhalt" aria-label="Inhalt">
+      <h2>Inhalt</h2>
+      <ol>
+        {rezepte.map((e) => <li><a href={`#rezept-${e.slug}`}>{e.rezept.titel}</a> <span class="label">{kategorieName(e.rezept.kategorien[0])}</span></li>)}
+      </ol>
+    </nav>
+    {rezepte.map((e) => (
+      <div class="gesamt__rezept" id={`rezept-${e.slug}`}>
+        <RezeptAnsicht rezept={e.rezept} slug={e.slug} druck />
+      </div>
+    ))}
+  </div>
+</Basis>

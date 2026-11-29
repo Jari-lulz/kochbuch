@@ -1,5 +1,5 @@
 ---
-/** Feld für neue Rezept-Links. Öffnet einen vorausgefüllten Eintrag im GitHub-Projekt. */
+/** Feld für neue Rezept-Links mit Notiz (tippen oder einsprechen). Öffnet einen vorausgefüllten Eintrag im GitHub-Projekt. */
 ---
 <section class="band band--schwarz" id="neues-rezept" aria-labelledby="eingang-titel" data-nicht-drucken>
   <div class="container container--weit eingang">
@@ -13,8 +13,12 @@
         <input id="eingang-link" name="link" type="url" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…" required aria-describedby="eingang-meldung" />
       </div>
       <div class="feld">
-        <label for="eingang-notiz">Notiz (optional): Bewertung, Kategorie, eigene Änderungen</label>
-        <input id="eingang-notiz" name="notiz" type="text" autocomplete="off" placeholder="z. B. Traumhaft, Fleischgerichte, weniger Salz" />
+        <div class="feld__kopf">
+          <label for="eingang-notiz">Notiz: Was soll anders sein? (optional)</label>
+          <button type="button" class="btn btn--klein" data-diktat aria-pressed="false" hidden>Einsprechen</button>
+        </div>
+        <textarea id="eingang-notiz" name="notiz" rows="4" placeholder="z. B. Traumhaft, Fleischgerichte. Weniger Salz, statt Sahne Crème fraîche, Garzeit bei mir 20 Minuten länger."></textarea>
+        <p class="eingang__hinweis" data-diktat-hinweis>Tipp: Auf dem Handy kannst du auch das Mikrofon auf der Tastatur nutzen.</p>
       </div>
       <button class="btn btn--akzent" type="submit">Rezept einreichen</button>
       <p class="eingang__meldung" id="eingang-meldung" aria-live="polite"></p>
@@ -26,10 +30,55 @@
 <script>
   import { eingangsLink, pruefeRezeptLink } from '../lib/eingang';
 
+  type Erkennung = {
+    lang: string; continuous: boolean; interimResults: boolean;
+    start(): void; stop(): void;
+    onresult: ((e: { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null;
+    onend: (() => void) | null; onerror: ((e: { error: string }) => void) | null;
+  };
+
   document.querySelectorAll<HTMLFormElement>('[data-eingang]').forEach((form) => {
     const link = form.querySelector<HTMLInputElement>('[name="link"]')!;
-    const notiz = form.querySelector<HTMLInputElement>('[name="notiz"]')!;
-    const meldung = form.querySelector<HTMLElement>('[aria-live]')!;
+    const notiz = form.querySelector<HTMLTextAreaElement>('[name="notiz"]')!;
+    const meldung = form.querySelector<HTMLElement>('#eingang-meldung')!;
+
+    // Einsprechen über die Spracherkennung des Browsers (Chrome, Edge, Safari)
+    const knopf = form.querySelector<HTMLButtonElement>('[data-diktat]');
+    const w = window as unknown as { SpeechRecognition?: new () => Erkennung; webkitSpeechRecognition?: new () => Erkennung };
+    const Klasse = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+    if (knopf && Klasse) {
+      knopf.hidden = false;
+      let erkennung: Erkennung | null = null;
+      const stopp = () => { knopf.setAttribute('aria-pressed', 'false'); knopf.textContent = 'Einsprechen'; erkennung = null; };
+      knopf.addEventListener('click', () => {
+        if (erkennung) { erkennung.stop(); return; }
+        erkennung = new Klasse();
+        erkennung.lang = 'de-DE';
+        erkennung.continuous = true;
+        erkennung.interimResults = false;
+        const vorher = notiz.value.trim();
+        let neu = '';
+        erkennung.onresult = (e) => {
+          for (let i = e.resultIndex; i < e.results.length; i++) {
+            if (e.results[i].isFinal) neu += e.results[i][0].transcript.trim() + ' ';
+          }
+          notiz.value = [vorher, neu.trim()].filter(Boolean).join(vorher ? '\n' : '');
+        };
+        erkennung.onerror = (e) => {
+          meldung.textContent = e.error === 'not-allowed'
+            ? 'Mikrofon ist gesperrt. Bitte im Browser erlauben oder das Mikrofon der Tastatur nutzen.'
+            : 'Einsprechen hat gerade nicht geklappt. Versuch es noch einmal oder tippe die Notiz.';
+        };
+        erkennung.onend = stopp;
+        try {
+          erkennung.start();
+          knopf.setAttribute('aria-pressed', 'true');
+          knopf.textContent = 'Fertig';
+          meldung.textContent = 'Sprich jetzt. Tippe auf „Fertig“, wenn du fertig bist.';
+        } catch { stopp(); }
+      });
+    }
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const p = pruefeRezeptLink(link.value);

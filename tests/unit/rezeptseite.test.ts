@@ -70,3 +70,19 @@ describe('RezeptAnsicht', () => {
     expect(html).toContain('Eigenes Rezept');
   });
 });
+
+describe('Druckfassung fürs Gesamtbuch', () => {
+  test('ohne Bedienelemente, ohne Daten-Skript, ohne doppelte IDs', async () => {
+    const html = await container.renderToString(RezeptAnsicht, { props: { rezept: krustenbraten, slug: 'krustenbraten', druck: true } });
+    expect(html).not.toContain('data-rechner-wert');
+    expect(html).not.toContain('id="rezept-daten"');
+    expect(html).not.toContain('id="zutaten"');
+    expect(html).not.toContain('Lösch-Auftrag');
+    expect(html).toContain('Alles da? Dann legen wir los.');
+  });
+  test('Normalfassung hat PDF-Link und Lösch-Auftrag', async () => {
+    const html = await container.renderToString(RezeptAnsicht, { props: { rezept: krustenbraten, slug: 'krustenbraten' } });
+    expect(html).toMatch(/href="[^"]*pdf\/krustenbraten\.pdf"/);
+    expect(html).toContain('rezept-loeschen');
+  });
+});
