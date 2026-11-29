@@ -1,0 +1,98 @@
+titel: Krustenbraten
+beschreibung: Saftiger Schweinebraten mit knuspriger, aufgepoppter Kruste und kräftiger Soße aus dem Bräter.
+kategorien: [fleischgerichte]
+schlagworte: [ofen, fuer-gaeste]
+bewertung: 4
+foto: null
+basis: { art: gewicht, menge: 1500, einheit: g, zutat: braten }
+skalier_hinweis: Ein größerer Braten braucht länger. Verlass dich auf das Thermometer, nicht auf die Uhr. Ab ca. 2,5 kg einen größeren Bräter nehmen.
+arbeitszeit: 30
+gesamtzeit: 210
+schwierigkeit: mittel
+geraete:
+  - Bräter (ca. 30 × 40 cm)
+  - Fleischthermometer
+  - scharfes Messer oder Teppichmesser
+  - Brotmesser
+  - Schneidebrett
+  - Topflappen
+  - Sieb
+  - kleiner Topf
+  - Schneebesen
+zutaten:
+  - gruppe: Für den Braten
+    eintraege:
+      - { id: braten, menge: 1500, einheit: g, name: Schweinebauch oder Schweineschulter mit Schwarte }
+      - { id: salz-fleisch, menge: 2, einheit: TL, gramm: 12, name: Salz für das Fleisch, gewuerz: true }
+      - { id: pfeffer, menge: 0.5, einheit: TL, gramm: 1.2, name: Pfeffer gemahlen, gewuerz: true }
+      - { id: paprika, menge: 1, einheit: EL, gramm: 7, name: Paprikapulver edelsüß, gewuerz: true }
+      - { id: kuemmel, menge: 1, einheit: TL, gramm: 2.5, name: Kümmel gemahlen, gewuerz: true }
+      - { id: salz-schwarte, menge: 1, einheit: TL, gramm: 6, name: grobes Salz für die Schwarte, gewuerz: true }
+  - gruppe: Für den Bräter
+    eintraege:
+      - { id: zwiebeln, menge: 2, einheit: Stück, name: Zwiebeln, teilbar: true }
+      - { id: moehren, menge: 2, einheit: Stück, name: Möhren }
+      - { id: wasser, menge: 500, einheit: ml, name: heißes Wasser }
+      - { id: wasser-nach, menge: 200, einheit: ml, name: heißes Wasser zum Nachgießen }
+  - gruppe: Für die Soße
+    eintraege:
+      - { id: staerke, menge: 1, einheit: EL, gramm: 8, name: Speisestärke }
+      - { id: wasser-kalt, menge: 3, einheit: EL, gramm: 45, name: kaltes Wasser }
+vorbereiten:
+  - text: Nimm den Braten 1 Stunde vorher aus dem Kühlschrank. Kaltes Fleisch gart ungleichmäßig.
+    zutaten: [braten]
+  - text: Schneide die Schwarte mit dem scharfen Messer rautenförmig ein, Abstand ca. 1 cm. Schneide nur durch die Schwarte, nicht ins Fleisch. Das kann auch der Metzger für dich machen.
+  - text: Schäle die Zwiebeln und schneide sie grob (Stücke ca. 2 cm).
+    zutaten: [zwiebeln]
+  - text: Schäle die Möhren und schneide sie grob (Stücke ca. 2 cm).
+    zutaten: [moehren]
+schritte:
+  - hinweis: { typ: ofen, text: "Jetzt Ofen anmachen: 160 °C Umluft." }
+  - text: Reibe die Fleischseite rundherum mit Salz, Pfeffer, Paprika und Kümmel ein. Die Schwarte bleibt jetzt noch ohne Gewürz.
+    zutaten: [salz-fleisch, pfeffer, paprika, kuemmel]
+  - text: Gieß das heiße Wasser in den Bräter. Leg den Braten mit der Schwarte nach unten hinein.
+    zutaten: [wasser]
+  - text: Schieb den Bräter auf die mittlere Schiene und lass ihn 30 Minuten garen. So wird die Schwarte weich.
+  - hinweis: { typ: achtung, text: "Der Bräter ist jetzt sehr heiß. Nimm immer Topflappen." }
+  - text: Nimm den Bräter heraus. Dreh den Braten um, sodass die Schwarte oben liegt.
+  - text: Verteile Zwiebeln und Möhren rund um den Braten.
+  - text: Reibe die Schwarte mit dem groben Salz ein. Das Salz zieht Feuchtigkeit heraus, dadurch wird die Kruste knusprig.
+    zutaten: [salz-schwarte]
+  - text: Steck das Thermometer seitlich in die dickste Stelle des Fleisches. Die Spitze darf nicht in Fett oder Schwarte stecken.
+  - text: Schieb den Bräter zurück in den Ofen. Gare den Braten, bis das Thermometer 68 °C zeigt. Bei 1,5 kg dauert das ca. 1 ½ bis 2 Stunden.
+  - text: Schau alle 30 Minuten nach. Wenn der Boden des Bräters trocken wird, gieß etwas Wasser an den Rand. Nie über die Schwarte gießen, sonst wird sie nicht knusprig.
+    zutaten: [wasser-nach]
+  - hinweis: { typ: zeit, text: "Jetzt die Beilagen aufsetzen (z. B. Klöße oder Kartoffeln), dann ist alles gleichzeitig fertig." }
+  - text: Stell den Ofen auf Grill (oder Oberhitze 230 °C). Lass den Braten 10 bis 20 Minuten weitergaren, bis die Schwarte aufpoppt und Blasen wirft.
+  - hinweis: { typ: achtung, text: "Bleib jetzt am Ofen und schau durch die Scheibe. Die Kruste verbrennt sehr schnell." }
+  - text: Nimm den Braten heraus und leg ihn auf das Schneidebrett. Lass ihn 10 Minuten ruhen. Nicht abdecken, sonst wird die Kruste weich.
+  - text: Gieß den Bratensaft mit dem Gemüse durch das Sieb in den kleinen Topf. Drück das Gemüse mit einem Löffel gut aus.
+  - text: Bring die Soße bei hoher Hitze (Stufe 7 von 9) zum Kochen.
+  - text: Rühr die Speisestärke mit dem kalten Wasser glatt. Gieß sie unter Rühren mit dem Schneebesen in die kochende Soße. Lass sie 1 Minute kochen, bis sie andickt.
+    zutaten: [staerke, wasser-kalt]
+  - text: Probier die Soße und würze bei Bedarf mit etwas Salz und Pfeffer nach.
+  - text: Schneide den Braten mit dem Brotmesser in ca. 1 cm dicke Scheiben. Mit dem Brotmesser kommst du am besten durch die harte Kruste.
+fertig_wenn: Das Thermometer zeigt innen 72 bis 75 °C, die Kruste ist überall aufgepoppt, goldbraun und klingt hohl, wenn du mit dem Messerrücken darauf klopfst.
+tipps:
+  - Dazu passen Kartoffelklöße, Rotkohl oder Sauerkraut.
+  - Für mehr Geschmack in der Soße ein Glas dunkles Bier statt eines Teils vom Wasser nehmen.
+  - Poppt die Kruste an einer Stelle nicht auf, diese Stelle zum Schluss gezielt unter den Grill schieben.
+aufbewahren:
+  kuehlschrank_tage: 3
+  einfrierbar: true
+  hinweis: In Scheiben und luftdicht verpackt hält er sich eingefroren bis zu 3 Monate. Die Kruste wird nach dem Auftauen weich.
+aufwaermen:
+  ofen: "Leg den Braten am Stück in den Bräter und gieß ca. 1 cm Wasser oder Brühe dazu. Die Kruste bleibt frei und trocken. Erwärme ihn bei 130 °C Ober-/Unterhitze langsam, bis das Thermometer innen 70 °C zeigt (ca. 45–60 Min.). So bleibt das Fleisch saftig. Für eine knusprige Kruste zum Schluss 5–10 Minuten auf Grill stellen und dabeibleiben."
+  mikrowelle: "Schneide den Braten in Scheiben und leg sie mit etwas Soße oder Brühe in eine Schüssel. Deck sie ab. Erwärme sie bei mittlerer Leistung (ca. 600 Watt) in Abständen von 1 Minute und wende die Scheiben dazwischen, bis sie überall heiß sind. Die Kruste wird dabei weich."
+  hinweis: Reste immer gut durcherhitzen, innen mindestens 70 °C.
+koch_check:
+  - original: Mit Paprika und Pfeffer würzen, dann in der Pfanne scharf anbraten.
+    korrektur: Nicht scharf anbraten. Der Braten gart schonend im Ofen, die Gewürze kommen nur auf die Fleischseite, die im Bräter liegt.
+    grund: Paprika und Pfeffer verbrennen bei starker Hitze und werden bitter. Die Kruste entsteht ohnehin erst am Ende unter dem Grill.
+  - original: Garzeit nur nach Uhr (2 Stunden).
+    korrektur: Garen nach Kerntemperatur mit Thermometer, Zeit nur als Richtwert.
+    grund: Je nach Größe, Form und Ofen schwankt die Garzeit stark. Nur das Thermometer zeigt sicher, wann das Fleisch fertig ist.
+quelle:
+  typ: eigenes
+  titel: Beispielrezept (zum Testen des Kochbuchs, wird durch Roberts Rezept ersetzt)
+aufgenommen: 2026-11-29
