@@ -1,12 +1,12 @@
 # Kochbuch – Design
 
-Stand: 2026-11-29 · Status: von Robert freigegeben (2026-11-29)
+Stand: 2026-11-29 · Status: vom Besitzer freigegeben (2026-11-29)
 
 ## 1. Worum es geht (Intent)
 
-Eine persönliche, öffentliche Rezeptsammlung für Robert und seine Familie. Aufgenommen werden **nur nachgekochte und für gut befundene Rezepte** (gut bis traumhaft). Robert liefert ein Rezept als YouTube-Link, Webseiten-Link oder eingesprochenen Text. Claude fasst es zusammen, **prüft es auf Logikfehler** (z. B. Gewürze vor dem scharfen Anbraten → verbrennen), bringt es in die richtige Reihenfolge und schreibt es als **leichte Anleitung**, die auch Roberts Tochter ohne Hilfe nachkochen kann. Danach legt Claude es im GitHub-Projekt ab, und es erscheint automatisch online.
+Eine persönliche, öffentliche Rezeptsammlung für eine Familie. Aufgenommen werden **nur nachgekochte und für gut befundene Rezepte** (gut bis traumhaft). Der Besitzer liefert ein Rezept als YouTube-Link, Webseiten-Link oder eingesprochenen Text. Claude fasst es zusammen, **prüft es auf Logikfehler** (z. B. Gewürze vor dem scharfen Anbraten → verbrennen), bringt es in die richtige Reihenfolge und schreibt es als **leichte Anleitung**, die auch ein Kind ohne Hilfe nachkochen kann. Danach legt Claude es im GitHub-Projekt ab, und es erscheint automatisch online.
 
-**Erfolg heißt:** Die Tochter kocht ein Rezept allein vom Handy nach, ohne zu fragen, ohne dass etwas verbrennt und ohne mitten im Kochen eine Zutat suchen zu müssen. Rezepte lassen sich per WhatsApp mit Name und Bild teilen.
+**Erfolg heißt:** Ein Kind kocht ein Rezept allein vom Handy nach, ohne zu fragen, ohne dass etwas verbrennt und ohne mitten im Kochen eine Zutat suchen zu müssen. Rezepte lassen sich per WhatsApp mit Name und Bild teilen.
 
 ## 2. Ziele, Nicht-Ziele, Anti-Ziele
 
@@ -30,13 +30,13 @@ Eine persönliche, öffentliche Rezeptsammlung für Robert und seine Familie. Au
 
 ## 3. Rahmenbedingungen
 
-- **Hosting:** öffentliches GitHub-Repo `kochbuch` im Konto `Jari-lulz`, veröffentlicht über GitHub Pages → `https://jari-lulz.github.io/kochbuch/`. Kostenlos. Öffentlich ist ausdrücklich gewünscht. Das Repo existiert noch nicht; Claude legt es per `gh` an (geprüft 2026-11-29: `gh` ist angemeldet, Scopes `repo` und `workflow` vorhanden) und stellt die Pages-Quelle auf „GitHub Actions“. Robert muss dafür nichts tun.
+- **Hosting:** öffentliches GitHub-Repo `kochbuch` im Konto `Jari-lulz`, veröffentlicht über GitHub Pages → `https://jari-lulz.github.io/kochbuch/`. Kostenlos. Öffentlich ist ausdrücklich gewünscht. Das Repo existiert noch nicht; Claude legt es per `gh` an (geprüft 2026-11-29: `gh` ist angemeldet, Scopes `repo` und `workflow` vorhanden) und stellt die Pages-Quelle auf „GitHub Actions“. Der Besitzer muss dafür nichts tun.
 - **Kosten:** nur kostenlose Dienste (globale Regel). YouTube-Transkripte nach Möglichkeit mit freien lokalen Werkzeugen holen, Apify höchstens im Free-Plan.
 - **Sprache:** komplett Deutsch, Du-Form.
-- **Fotos:** kommen später von Robert. Bis dahin ein Platzhalter (Kategorie-Symbol). Nie Bilder von YouTube oder fremden Seiten.
+- **Fotos:** kommen später vom Besitzer. Bis dahin ein Platzhalter (Kategorie-Symbol). Nie Bilder von YouTube oder fremden Seiten.
 - **Lokaler Ordner:** `C:\Users\KI-Agenten\Documents\Claude Projekte\Kochbuch`.
 
-## 4. Aufbau eines Rezepts (fest, von Robert so festgelegt)
+## 4. Aufbau eines Rezepts (fest, vom Besitzer so festgelegt)
 
 1. **Kopf:** Name, Foto bzw. Platzhalter, Bewertung, Kategorie(n), Schlagworte.
 2. **Eckdaten:** Portionen (bzw. Bezugsgewicht), Arbeitszeit, Gesamtzeit (inkl. Ruhe- und Marinierzeit), Schwierigkeit (leicht / mittel / anspruchsvoll).
@@ -45,7 +45,7 @@ Eine persönliche, öffentliche Rezeptsammlung für Robert und seine Familie. Au
 5. **„Vorbereiten“:** alles, was vor dem eigentlichen Kochen erledigt wird: Gemüse putzen und schneiden (mit Größenangabe: *grob* = ca. 2 cm, *fein* = ca. 3–5 mm), Fleisch rechtzeitig aus dem Kühlschrank, Marinade ansetzen usw.
 6. **Schritt für Schritt:** leichte Anleitung (Regeln in 5.2). **Zeit-Hinweise stehen genau dort, wo sie gebraucht werden**, z. B. „🔥 Jetzt Ofen anmachen: 180 °C Ober-/Unterhitze“ etwa 15 Min. bevor der Ofen gebraucht wird; ebenso „Jetzt Nudelwasser aufsetzen“.
 7. **Fertig, wenn …:** woran man das Gelingen erkennt (Kerntemperatur, Farbe, Konsistenz).
-8. **Tipps & Varianten:** Roberts Notizen, Beilagen, Austauschmöglichkeiten.
+8. **Tipps & Varianten:** eigene Notizen, Beilagen, Austauschmöglichkeiten.
 9. **Aufwärmen & Aufbewahren:**
    - *Aufbewahren* (immer): „Hält sich im Kühlschrank ca. X Tage“, „Einfrierbar: ja/nein (+ Hinweis)“.
    - *Aufwärmen* (nur wenn es etwas zu beachten gibt, v. a. Fleisch, Geflügel, Fisch, Aufläufe, Reis; bei Soßen und Suppen, die man einfach auf dem Herd erwärmt, entfällt dieser Teil): je eine Anleitung **im Ofen** (bevorzugt, schonend) und **in der Mikrowelle** (mit dem, was dabei zu beachten ist). Beispiel Krustenbraten: Ofen 130 °C, Wasserspiegel im Bräter, Kruste frei, bis 60–65 °C Kern, am Ende kurz Grill; Mikrowelle: in Scheiben, mit Soße/Brühe, abgedeckt, ca. 600 W in Intervallen, Kruste wird weich.
@@ -83,7 +83,7 @@ Rezepte werden in eigenen Worten neu geschrieben; Zutaten und Mengen sind Fakten
 | B) Eine Seite, lädt Rezepte aus JSON, ohne Bau | Am einfachsten | Keine Vorschau beim Teilen, keine Prüfung der Vollständigkeit |
 | C) Fertige Rezept-Software (Mealie, Tandoor) | Viele Funktionen fertig | Braucht kostenpflichtigen Server, passt nicht zu „liegt bei GitHub“, Sonderwünsche müssten trotzdem gebaut werden |
 
-**Robert hat A gewählt**, weil die feste Struktur und das schöne Teilen damit sicher funktionieren.
+**Der Besitzer hat A gewählt**, weil die feste Struktur und das schöne Teilen damit sicher funktionieren.
 
 ## 7. Technik (Claudes Vorschläge, sofern nicht anders vermerkt)
 
@@ -138,9 +138,9 @@ aufgenommen: 2026-11-29
 ### 7.3 „Stell das bereit“ wird automatisch erzeugt
 Die Checkliste wird **aus `geraete` und `zutaten` abgeleitet**, nicht doppelt gepflegt: Geräte, Zutaten, Gewürze (alle mit `gewuerz: true`). Mengen sind dort mit dem Rechner verknüpft.
 
-### 7.4 Kategorien (Robert hat den Vorschlag angenommen)
+### 7.4 Kategorien (Vorschlag angenommen)
 Fleischgerichte · Geflügel · Fisch & Meeresfrüchte · Vegetarische Hauptgerichte · Pasta, Reis & Aufläufe · Suppen & Eintöpfe · Beilagen · Salate · Soßen, Dips & Dressings · Herzhafte Snacks & Fingerfood · Brot & Gebäck (herzhaft) · Kuchen, Süßes & Desserts · Frühstück · Grillen.
-**Ein Rezept kann mehreren Kategorien angehören** (von Robert so entschieden, z. B. gegrilltes Hähnchen unter Geflügel und Grillen); es erscheint dann in jeder davon. Die erste Kategorie der Liste ist die Hauptkategorie (bestimmt Platzhalter-Symbol und Vorschaubild). Kategorien ohne Rezept werden auf der Startseite ausgeblendet. Schlagworte sind eine feste, erweiterbare Liste (z. B. schnell, ofen, grill, vorbereitbar, fuer-gaeste, kinderliebling, vegetarisch).
+**Ein Rezept kann mehreren Kategorien angehören** (vom Besitzer so entschieden, z. B. gegrilltes Hähnchen unter Geflügel und Grillen); es erscheint dann in jeder davon. Die erste Kategorie der Liste ist die Hauptkategorie (bestimmt Platzhalter-Symbol und Vorschaubild). Kategorien ohne Rezept werden auf der Startseite ausgeblendet. Schlagworte sind eine feste, erweiterbare Liste (z. B. schnell, ofen, grill, vorbereitbar, fuer-gaeste, kinderliebling, vegetarisch).
 
 ### 7.5 Mengenrechner
 - **Portions-Basis:** Portionen mit +/−. **Gewichts-Basis** (z. B. Braten): Gewicht des Hauptstücks eingeben, alles skaliert proportional.
@@ -150,7 +150,7 @@ Fleischgerichte · Geflügel · Fisch & Meeresfrüchte · Vegetarische Hauptgeri
   - TL/EL/Tasse: auf ¼ als Bruch (¼, ½, ¾, 1 ¼ …).
   - „Prise“, „nach Geschmack“, Mengen `null`: nicht skaliert.
   - Großes Gewicht ab 1000 g als kg anzeigen.
-- **Grammangabe bei Löffeln und Prisen** (Nachtrag Robert, 2026-11-29): Jede Zutat in TL, EL, Prise oder Msp. trägt ein Feld `gramm` (Gewicht der Originalmenge, je Zutat, weil 1 TL Salz ≈ 5–6 g, 1 TL Paprika ≈ 2–3 g wiegt). Angezeigt als „1 TL (ca. 6 g)“, skaliert mit. Pflicht per Schema. Auf jeder Rezeptseite steht einmal die Erklärung: „Löffelangaben sind gestrichene Messlöffel: 1 TL = 5 ml, 1 EL = 15 ml. Besteck-Löffel sind oft kleiner oder größer, darum steht das Gewicht dahinter. Eine Prise ist so viel, wie zwischen Daumen und Zeigefinger passt.“
+- **Grammangabe bei Löffeln und Prisen** (Nachtrag Besitzer, 2026-11-29): Jede Zutat in TL, EL, Prise oder Msp. trägt ein Feld `gramm` (Gewicht der Originalmenge, je Zutat, weil 1 TL Salz ≈ 5–6 g, 1 TL Paprika ≈ 2–3 g wiegt). Angezeigt als „1 TL (ca. 6 g)“, skaliert mit. Pflicht per Schema. Auf jeder Rezeptseite steht einmal die Erklärung: „Löffelangaben sind gestrichene Messlöffel: 1 TL = 5 ml, 1 EL = 15 ml. Besteck-Löffel sind oft kleiner oder größer, darum steht das Gewicht dahinter. Eine Prise ist so viel, wie zwischen Daumen und Zeigefinger passt.“
 - Optionaler `skalier_hinweis` pro Rezept (z. B. „bei doppelter Menge größeren Bräter, Garzeit nach Kerntemperatur“), angezeigt, sobald vom Original abgewichen wird.
 - Gewählte Menge wird in der URL gemerkt (`?portionen=6`), damit geteilte Links die Menge mitnehmen.
 
@@ -164,11 +164,11 @@ Fleischgerichte · Geflügel · Fisch & Meeresfrüchte · Vegetarische Hauptgeri
 Suche (Titel, Zutaten, Schlagworte, clientseitig), Filter nach Kategorie, Bewertung und Schlagwort, Kategorie-Kacheln, „Zuletzt aufgenommen“. Installierbar auf dem Startbildschirm (Web-App-Manifest und Icon). Offline-Fähigkeit ist kein Muss.
 
 ### 7.8 Fotos
-Ablage `public/fotos/<slug>.jpg`. Wenn Robert ein Foto liefert, verkleinert und komprimiert Claude es (z. B. max. 1600 px, WebP/JPEG) und trägt es ein. Platzhalter ist ein Kategorie-Symbol.
+Ablage `public/fotos/<slug>.jpg`. Wenn der Besitzer ein Foto liefert, verkleinert und komprimiert Claude es (z. B. max. 1600 px, WebP/JPEG) und trägt es ein. Platzhalter ist ein Kategorie-Symbol.
 
 ## 8. Ablauf „Neues Rezept erfassen“ (Claude)
-1. Eingang: YouTube-Link → Transkript und Beschreibung holen (freies Werkzeug wie `yt-dlp` für Untertitel; Fallback Apify Free-Plan, Kosten vorher nennen). Webseite → Seite lesen. Einsprechen → Roberts Text.
-2. Robert nennt Bewertung und Kategorie, sonst schlägt Claude sie vor und fragt nach.
+1. Eingang: YouTube-Link → Transkript und Beschreibung holen (freies Werkzeug wie `yt-dlp` für Untertitel; Fallback Apify Free-Plan, Kosten vorher nennen). Webseite → Seite lesen. Einsprechen → diktierter Text.
+2. Der Besitzer nennt Bewertung und Kategorie, sonst schlägt Claude sie vor und fragt nach.
 3. Claude schreibt die YAML-Datei nach `REZEPT-REGELN.md`, inkl. Koch-Check.
 4. Lokal bauen (Schema-Prüfung), dann Commit und Push auf `main` → online nach ca. 1 Min.
 5. Claude nennt Link und die Koch-Check-Korrekturen im Chat.

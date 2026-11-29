@@ -1,6 +1,6 @@
 # Rezept-Regeln
 
-So wird jedes Rezept im Kochbuch erfasst. Ziel: Roberts Tochter kann es allein vom Handy nachkochen, ohne zu fragen und ohne dass etwas schiefgeht.
+So wird jedes Rezept im Kochbuch erfasst. Ziel: auch ein Kind kann es allein vom Handy nachkochen, ohne zu fragen und ohne dass etwas schiefgeht.
 
 Die Datei-Struktur prüft `src/lib/schema.ts` beim Bau. Diese Regeln betreffen den **Inhalt**.
 
