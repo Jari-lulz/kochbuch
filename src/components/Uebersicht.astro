@@ -108,7 +108,8 @@ const genutzteSchlagworte = SCHLAGWORTE.filter((s) => rezepte.some((e) => e.reze
       });
       const karten = new Map([...liste.querySelectorAll<HTMLElement>('[data-karte]')].map((k) => [k.dataset.karte!, k]));
       karten.forEach((k) => { k.hidden = true; });
-      treffer.forEach((t) => { const k = karten.get(t.slug); if (k) { k.hidden = false; liste.append(k); } });
+      // Reihenfolge ist serverseitig schon sortiert; nicht umhängen, sonst gehen Klicks verloren
+      treffer.forEach((t) => { const k = karten.get(t.slug); if (k) k.hidden = false; });
       if (leer) leer.hidden = treffer.length > 0;
       const gefiltert = felder.some((f) => wert(f));
       if (titel) titel.textContent = gefiltert ? `${treffer.length} ${treffer.length === 1 ? 'Treffer' : 'Treffer'}` : 'Alle Rezepte';
