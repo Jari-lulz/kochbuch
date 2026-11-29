@@ -93,3 +93,23 @@ test('kaputter Speicherinhalt legt die Seite nicht lahm', async ({ page }) => {
   await expect(haken).toHaveAttribute('aria-pressed', 'true');
   expect(fehler).toEqual([]);
 });
+
+test('Rezept-Eingang prüft den Link und öffnet GitHub vorausgefüllt', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as unknown as { geoeffnet: string[] }).geoeffnet = [];
+    window.open = ((url: string) => { (window as unknown as { geoeffnet: string[] }).geoeffnet.push(url); return null; }) as typeof window.open;
+  });
+  await page.goto('./');
+  const feld = page.getByLabel('Link zu YouTube oder Webseite');
+  await feld.fill('Krustenbraten');
+  await page.getByRole('button', { name: 'Rezept einreichen' }).click();
+  await expect(page.locator('#eingang-meldung')).toContainText('nicht wie ein Link');
+  await feld.fill('https://youtu.be/abc123');
+  await page.getByLabel(/Notiz/).fill('Traumhaft');
+  await page.getByRole('button', { name: 'Rezept einreichen' }).click();
+  await expect(page.locator('#eingang-meldung')).toContainText('YouTube-Link erkannt');
+  const urls = await page.evaluate(() => (window as unknown as { geoeffnet: string[] }).geoeffnet);
+  expect(urls).toHaveLength(1);
+  expect(urls[0]).toContain('github.com/Jari-lulz/kochbuch/issues/new');
+  expect(decodeURIComponent(urls[0])).toContain('https://youtu.be/abc123');
+});

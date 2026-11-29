@@ -1,5 +1,6 @@
 ---
 import RezeptKarte from './RezeptKarte.astro';
+import Eingang from './Eingang.astro';
 import { KATEGORIEN, BEWERTUNG_NAMEN } from '../lib/kategorien';
 import { SCHLAGWORTE } from '../lib/schlagworte';
 import { baueSuchEintrag, filtere } from '../lib/suche';
@@ -18,10 +19,16 @@ const neueste = [...rezepte].sort((a, b) => +b.rezept.aufgenommen - +a.rezept.au
 const genutzteSchlagworte = SCHLAGWORTE.filter((s) => rezepte.some((e) => e.rezept.schlagworte.includes(s.slug)));
 ---
 <div class="uebersicht">
-  <h1>Unsere Lieblingsrezepte</h1>
-  <p class="standfirst" style="margin-top: var(--space-sm)">Alles nachgekocht und für gut befunden, Schritt für Schritt erklärt.</p>
+  <section class="band band--blau held">
+    <div class="container container--weit held__innen">
+      <h1>Unsere Lieblingsrezepte</h1>
+      <p class="standfirst">Schritt für Schritt erklärt.</p>
+      <div class="held__aktionen">
+        <p class="held__zahl"><span>{rezepte.length}</span> {rezepte.length === 1 ? "Rezept" : "Rezepte"}</p>
+        <a class="btn btn--akzent" href="#neues-rezept">Neues Rezept einreichen</a>
+      </div>
 
-  <form class="suche" role="search" data-suche onsubmit="return false" style="margin-top: var(--space-xl)">
+  <form class="suche" role="search" data-suche onsubmit="return false">
     <div class="suche__feld">
       <label for="suche-q">Rezept oder Zutat suchen</label>
       <input id="suche-q" type="search" name="q" autocomplete="off" placeholder="z. B. Braten, Knoblauch" />
@@ -55,6 +62,10 @@ const genutzteSchlagworte = SCHLAGWORTE.filter((s) => rezepte.some((e) => e.reze
     </div>
     </details>
   </form>
+    </div>
+  </section>
+
+  <div class="container container--weit">
 
   <section class="abschnitt" aria-labelledby="treffer-titel">
     <h2 id="treffer-titel">Alle Rezepte</h2>
@@ -79,6 +90,10 @@ const genutzteSchlagworte = SCHLAGWORTE.filter((s) => rezepte.some((e) => e.reze
       <ul class="karten">{neueste.map((e) => <RezeptKarte slug={e.slug} rezept={e.rezept} />)}</ul>
     </section>
   )}
+
+  </div>
+
+  <Eingang />
 
   <script type="application/json" id="suchindex" set:html={jsonFuerSkript(index)} />
 </div>

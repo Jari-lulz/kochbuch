@@ -3,6 +3,7 @@ import '@fontsource-variable/bricolage-grotesque/standard.css';
 import '@fontsource-variable/source-serif-4/opsz.css';
 import '@fontsource-variable/source-serif-4/opsz-italic.css';
 import '../styles/global.css';
+import '../styles/palette.css';
 
 interface Props {
   titel: string;
@@ -35,8 +36,7 @@ const vollerTitel = titel === 'Kochbuch' ? 'Kochbuch' : `${titel} · Kochbuch`;
     <link rel="manifest" href={`${base}manifest.webmanifest`} />
     <link rel="icon" href={`${base}icons/icon.svg`} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={`${base}icons/apple-touch-icon.png`} />
-    <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#221e19" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0A0C12" />
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>

@@ -1,0 +1,138 @@
+/* Palette-Ebene: die zwei Grautöne sind das Fundament, Schwarz, Blau und Orange setzen Akzente.
+ * Farben kommen ausschließlich aus tokens.css. Wird nach global.css geladen. */
+
+body { color: var(--color-ink-2); }
+main { padding-block: 0 var(--space-3xl); }
+a { text-decoration-color: var(--color-rule-2); }
+a:hover { text-decoration-color: var(--color-accent); }
+
+/* Kopf- und Fußzeile */
+.kopf { background: var(--color-heavy); border-bottom: var(--rule-heavy) solid var(--color-accent); }
+.wortmarke { color: var(--color-ink); display: inline-flex; align-items: center; gap: var(--space-xs); }
+.wortmarke::before { content: ""; width: 14px; height: 14px; background: var(--color-accent); }
+.wortmarke:hover { color: var(--color-muted); }
+.fuss { background: var(--color-heavy); border-top: 0; color: var(--color-muted); }
+
+/* Bänder */
+.band { padding-block: var(--space-2xl); }
+.band--blau { background: var(--color-band); color: var(--color-band-ink); }
+.band--schwarz { background: var(--color-heavy); color: var(--color-ink); margin-top: var(--space-3xl); }
+.band h1, .band h2, .band .standfirst { color: var(--color-band-ink); }
+.held h1 { font-size: clamp(2.8rem, 9vw, 5.5rem); max-width: 14ch; }
+.held .standfirst { margin-top: var(--space-sm); font-size: clamp(1.3rem, 3vw, 1.8rem); }
+.held__aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); margin-top: var(--space-lg); }
+.held__zahl { font-family: var(--font-display); font-variation-settings: "opsz" 12; color: var(--color-band-ink); }
+.held__zahl span { font: var(--display-weight) 2rem/1 var(--font-display); font-variation-settings: "wdth" 75, "opsz" 96; font-stretch: 75%; color: var(--color-accent); margin-right: var(--space-2xs); }
+.held .suche { margin-top: var(--space-xl); }
+.held .suche label { color: var(--color-band-ink); }
+
+/* Eingabefelder: hell auf dunklem Grund */
+.suche input[type="search"], .suche select, .eingang input, .rechner input {
+  background: var(--color-ink); color: var(--color-surface-ink); border: 2px solid transparent;
+}
+.suche input[type="search"]:focus-visible, .suche select:focus-visible, .eingang input:focus-visible, .rechner input:focus-visible {
+  outline: 3px solid var(--color-accent); outline-offset: 0; border-color: var(--color-surface-ink);
+}
+.suche input::placeholder, .eingang input::placeholder { color: var(--pal-grau); }
+
+/* Knöpfe */
+.btn { border-color: var(--color-ink); color: var(--color-ink); }
+.btn:hover { background: var(--color-paper-3); }
+.btn--akzent, .btn--voll { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; }
+.btn--akzent:hover, .btn--voll:hover { background: color-mix(in oklab, var(--color-accent) 82%, var(--color-ink)); }
+.btn[aria-pressed="true"] { background: var(--color-ink); color: var(--color-surface-ink); }
+.band--blau .btn:not(.btn--akzent) { border-color: var(--color-band-ink); color: var(--color-band-ink); }
+.band--blau .btn:not(.btn--akzent):hover { background: color-mix(in oklab, var(--color-band) 80%, var(--color-ink)); }
+.tag { background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600; }
+.label { color: var(--color-muted); }
+
+/* Abschnitte: oranger Balken über jeder Überschrift */
+.abschnitt { border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-lg); }
+.abschnitt > h2 { display: grid; gap: var(--space-sm); }
+.abschnitt > h2::before { content: ""; width: 48px; height: 6px; background: var(--color-accent); }
+
+/* Rezeptkarten als Kacheln */
+.karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: var(--space-md); }
+.karten > li[hidden] { display: none; }
+.karte { display: grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 0; padding: 0; height: 100%; background: var(--color-surface); color: var(--color-surface-ink); border-bottom: 0; transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.karte:hover { transform: translateY(-3px); box-shadow: 0 6px 0 var(--color-accent); }
+.karte:hover h3 { color: var(--color-surface-ink); }
+.karte__bild { order: -1; aspect-ratio: 16 / 9; background: var(--color-band); color: var(--color-band-ink); }
+.karte__bild svg { width: 56px; height: 56px; }
+.karte__text { padding: var(--space-md); gap: var(--space-xs); }
+.karte h3 { color: var(--color-surface-ink); font-size: 1.9rem; }
+.karte .label, .karte .bewertung, .karte .sterne { color: var(--color-surface-ink); }
+.karte .sterne__leer { color: color-mix(in oklab, var(--color-surface) 60%, var(--color-surface-ink)); }
+@media (prefers-reduced-motion: reduce) { .karte:hover { transform: none; } }
+
+/* Kategorien als schwarze Kacheln */
+.kacheln { gap: var(--space-sm); border-top: 0; }
+.kacheln a { background: var(--color-heavy); color: var(--color-ink); border-bottom: 0; padding: var(--space-md); min-height: 72px; }
+.kacheln a:hover { color: var(--color-ink); box-shadow: inset 0 -4px 0 var(--color-accent); }
+.kacheln .anzahl { color: var(--color-accent); }
+
+/* Rezept-Eingang */
+.eingang { display: grid; gap: var(--space-xl); }
+.eingang__text p { margin-top: var(--space-sm); color: var(--color-muted); max-width: 46ch; }
+.eingang__form { display: grid; gap: var(--space-md); }
+.feld { display: grid; gap: var(--space-2xs); }
+.eingang input { width: 100%; min-height: 52px; padding: 0 var(--space-sm); border-radius: 0; font-size: 1.05rem; }
+.eingang input[aria-invalid="true"] { border-color: var(--color-accent); }
+.eingang .btn--akzent { justify-self: start; }
+.eingang__meldung { min-height: 1.5em; color: var(--color-ink); font-weight: 600; }
+.eingang__hinweis { font-size: var(--text-sm); color: var(--color-muted); max-width: 52ch; }
+@media (min-width: 48rem) { .eingang { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+
+/* Rezeptseite */
+.rezept { padding-top: var(--space-xl); }
+.rezeptkopf { background: var(--color-band); color: var(--color-band-ink); padding: var(--space-md); gap: var(--space-lg); }
+.rezeptkopf h1 { color: var(--color-band-ink); font-size: clamp(2.6rem, 8vw, 4.5rem); }
+.rezeptkopf .standfirst, .rezeptkopf .bewertung { color: var(--color-band-ink); }
+.rezeptkopf .label { color: color-mix(in oklab, var(--color-band-ink) 80%, var(--color-band)); }
+.rezeptkopf .sterne { color: var(--color-accent); font-size: 1.4rem; }
+.rezeptkopf .sterne__leer { color: color-mix(in oklab, var(--color-band) 70%, var(--color-band-ink)); }
+.rezeptkopf__bild { background: color-mix(in oklab, var(--color-band) 70%, var(--color-heavy)); border-bottom: 0; }
+.platzhalter { color: color-mix(in oklab, var(--color-band-ink) 75%, var(--color-band)); }
+.eckdaten { border-top: 0; background: var(--color-heavy); }
+.eckdaten > div { padding: var(--space-md); border-bottom: 0; border-right: var(--rule-hair) solid var(--color-paper); }
+.eckdaten dt { color: var(--color-muted); }
+.eckdaten dd { color: var(--color-ink); font-size: 1.6rem; }
+.well { background: var(--color-surface); color: var(--color-surface-ink); border-top: 0; }
+.well label, .rechner__hinweis { color: var(--color-surface-ink); }
+.well .btn { border-color: var(--color-surface-ink); color: var(--color-surface-ink); }
+.well .btn:hover { background: color-mix(in oklab, var(--color-surface) 80%, var(--color-ink)); }
+.rechner input { border-inline: 2px solid var(--color-surface-ink); }
+.rechner__hinweis { border-left-color: var(--color-surface-ink); }
+.menge { color: var(--color-ink); }
+.zutatenliste li, .haken-liste > li, .check-liste li { border-bottom-color: var(--color-rule); }
+
+/* Abhaken */
+.haken__kasten { border-color: var(--color-ink); }
+.haken:hover .haken__kasten { background: var(--color-paper-3); }
+.haken[aria-pressed="true"] .haken__kasten { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.haken__nummer { justify-self: start; background: var(--color-heavy); color: var(--color-accent); font-weight: 700; padding: var(--space-3xs) var(--space-xs); }
+.los { color: var(--color-ink); }
+.los::after { content: ""; display: block; width: 48px; height: 6px; margin-top: var(--space-sm); background: var(--color-accent); }
+
+/* Hinweise im Ablauf */
+.hinweis--ofen, .hinweis--zeit, .hinweis--info { background: var(--color-band); color: var(--color-band-ink); border-left: 6px solid var(--color-accent); }
+.hinweis--achtung { background: var(--color-warn-bg); color: var(--color-warn-ink); border-left: 6px solid var(--color-heavy); }
+
+/* Koch-Check */
+.check-liste .neu { color: var(--color-ink); font-weight: 600; }
+
+@media (min-width: 48rem) {
+  .rezeptkopf { padding: var(--space-xl); }
+}
+
+/* Druck: weißes Papier, schwarze Schrift */
+@media print {
+  :root { --color-band: #fff; --color-band-ink: #000; --color-heavy: #fff; --color-surface: #fff; --color-surface-ink: #000; --color-accent: #000; --color-accent-ink: #fff; --color-warn-bg: #fff; --color-warn-ink: #000; }
+  .kopf, .fuss, .band--schwarz { display: none !important; }
+  .hinweis { border: 1px solid #000; }
+}
+
+/* Abstand unten nur, wenn kein Band die Seite abschließt */
+main { padding-bottom: 0; }
+main > .container:last-child { padding-bottom: var(--space-3xl); }
+.band--schwarz:last-child { margin-bottom: 0; }

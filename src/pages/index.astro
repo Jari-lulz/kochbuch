@@ -6,7 +6,5 @@ import Uebersicht from '../components/Uebersicht.astro';
 const rezepte = (await getCollection('rezepte')).map((e) => ({ slug: e.id, rezept: e.data }));
 ---
 <Basis titel="Kochbuch" beschreibung="Unsere erprobten Lieblingsrezepte, Schritt für Schritt erklärt.">
-  <div class="container">
-    <Uebersicht rezepte={rezepte} />
-  </div>
+  <Uebersicht rezepte={rezepte} />
 </Basis>

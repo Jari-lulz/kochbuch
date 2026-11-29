@@ -1,0 +1,48 @@
+---
+/** Feld für neue Rezept-Links. Öffnet einen vorausgefüllten Eintrag im GitHub-Projekt. */
+---
+<section class="band band--schwarz" id="neues-rezept" aria-labelledby="eingang-titel" data-nicht-drucken>
+  <div class="container container--weit eingang">
+    <div class="eingang__text">
+      <h2 id="eingang-titel">Neues Rezept einreichen</h2>
+      <p>Füge den Link zum YouTube-Video oder zur Webseite ein. Das Rezept wird geprüft, verständlich aufgeschrieben und hier aufgenommen.</p>
+    </div>
+    <form class="eingang__form" data-eingang novalidate>
+      <div class="feld">
+        <label for="eingang-link">Link zu YouTube oder Webseite</label>
+        <input id="eingang-link" name="link" type="url" inputmode="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=…" required aria-describedby="eingang-meldung" />
+      </div>
+      <div class="feld">
+        <label for="eingang-notiz">Notiz (optional): Bewertung, Kategorie, eigene Änderungen</label>
+        <input id="eingang-notiz" name="notiz" type="text" autocomplete="off" placeholder="z. B. Traumhaft, Fleischgerichte, weniger Salz" />
+      </div>
+      <button class="btn btn--akzent" type="submit">Rezept einreichen</button>
+      <p class="eingang__meldung" id="eingang-meldung" aria-live="polite"></p>
+      <p class="eingang__hinweis">Es öffnet sich GitHub mit dem fertig ausgefüllten Eintrag. Dort einmal auf „Create“ tippen (Anmeldung nötig). Einträge sind öffentlich sichtbar.</p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { eingangsLink, pruefeRezeptLink } from '../lib/eingang';
+
+  document.querySelectorAll<HTMLFormElement>('[data-eingang]').forEach((form) => {
+    const link = form.querySelector<HTMLInputElement>('[name="link"]')!;
+    const notiz = form.querySelector<HTMLInputElement>('[name="notiz"]')!;
+    const meldung = form.querySelector<HTMLElement>('[aria-live]')!;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const p = pruefeRezeptLink(link.value);
+      if (!p.ok) {
+        link.setAttribute('aria-invalid', 'true');
+        meldung.textContent = p.grund;
+        link.focus();
+        return;
+      }
+      link.removeAttribute('aria-invalid');
+      link.value = p.url;
+      meldung.textContent = `${p.art}-Link erkannt. GitHub öffnet sich in einem neuen Fenster.`;
+      window.open(eingangsLink(p.url, p.art, notiz.value), '_blank', 'noopener');
+    });
+  });
+</script>
