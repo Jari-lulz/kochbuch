@@ -5,3 +5,12 @@ export function dauer(minuten: number): string {
   if (!h) return `${m} Min.`;
   return m ? `${h} Std. ${m} Min.` : `${h} Std.`;
 }
+
+const NBSP = ' ';
+const ZAHL_EINHEIT =
+  /(\d) (°C|Grad|Minuten|Minute|Min\.|Stunden|Stunde|Std\.|Sekunden|cm|mm|kg|g|ml|l|TL|EL|Watt|W|%)(?!\p{L})/gu;
+
+/** Verhindert Zeilenumbrüche zwischen Zahl und Einheit („160 °C“) und nach „ca.“. */
+export function schuetzeEinheiten(text: string): string {
+  return text.replace(ZAHL_EINHEIT, `$1${NBSP}$2`).replace(/\bca\. (?=\d)/g, `ca.${NBSP}`);
+}

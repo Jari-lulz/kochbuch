@@ -3,6 +3,7 @@ import Haken from './Haken.astro';
 import Menge from './Menge.astro';
 import Icon from '../Icon.astro';
 import type { Schritt, Zutat } from '../../lib/schema';
+import { schuetzeEinheiten as sz } from '../../lib/format';
 interface Props { schritte: Schritt[]; zutaten: Map<string, Zutat & { anzeigeName: string }>; praefix: string; nummern?: boolean; }
 const { schritte, zutaten, praefix, nummern = false } = Astro.props;
 let n = 0;
@@ -14,13 +15,13 @@ const eintraege = schritte.map((s, i) => ({ s, i, nr: s.text ? ++n : 0 }));
       {s.hinweis && (
         <p class={`hinweis hinweis--${s.hinweis.typ}`} data-hinweis-typ={s.hinweis.typ}>
           <Icon name={s.hinweis.typ} />
-          <span>{s.hinweis.text}</span>
+          <span>{sz(s.hinweis.text)}</span>
         </p>
       )}
       {s.text && (
         <Haken id={`${praefix}-${i}`}>
           {nummern && <span class="haken__nummer">Schritt {nr}</span>}
-          <span>{s.text}</span>
+          <span>{sz(s.text)}</span>
           {s.zutaten && s.zutaten.length > 0 && (
             <span class="schritt-zutaten">
               {s.zutaten.map((id) => {

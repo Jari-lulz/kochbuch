@@ -20,11 +20,13 @@ const genutzteSchlagworte = SCHLAGWORTE.filter((s) => rezepte.some((e) => e.reze
   <h1>Unsere Lieblingsrezepte</h1>
   <p class="standfirst" style="margin-top: var(--space-sm)">Alles nachgekocht und für gut befunden, Schritt für Schritt erklärt.</p>
 
-  <form class="suche abschnitt" role="search" data-suche onsubmit="return false">
+  <form class="suche" role="search" data-suche onsubmit="return false" style="margin-top: var(--space-xl)">
     <div class="suche__feld">
       <label for="suche-q">Rezept oder Zutat suchen</label>
       <input id="suche-q" type="search" name="q" autocomplete="off" placeholder="z. B. Braten, Knoblauch" />
     </div>
+    <details class="filter">
+      <summary class="btn">Filtern</summary>
     <div class="suche__filter">
       <div class="suche__feld">
         <label for="suche-kategorie">Kategorie</label>
@@ -50,6 +52,7 @@ const genutzteSchlagworte = SCHLAGWORTE.filter((s) => rezepte.some((e) => e.reze
         </div>
       )}
     </div>
+    </details>
   </form>
 
   <section class="abschnitt" aria-labelledby="treffer-titel">

@@ -52,7 +52,7 @@ describe('RezeptAnsicht', () => {
     expect(html).toContain('data-zutat="salz-schwarte"');
     expect(html).toContain('ca. 12 g');
     expect(html).toContain('1,5 kg');
-    expect(html).toContain('1 TL = 5 ml');
+    expect(html).toContain('1&nbsp;TL = 5&nbsp;ml');
   });
 
   test('Abhak-IDs eindeutig', async () => {

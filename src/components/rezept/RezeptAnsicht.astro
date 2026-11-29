@@ -6,7 +6,7 @@ import Icon from '../Icon.astro';
 import { bereitstellListe } from '../../lib/bereitstellen';
 import { BEWERTUNG_NAMEN, kategorieName } from '../../lib/kategorien';
 import { schlagwortName } from '../../lib/schlagworte';
-import { dauer } from '../../lib/format';
+import { dauer, schuetzeEinheiten as sz } from '../../lib/format';
 import type { Rezept } from '../../lib/schema';
 
 interface Props { rezept: Rezept; slug: string; }
@@ -78,7 +78,7 @@ const aufgenommen = r.aufgenommen.toLocaleDateString('de-DE', { day: 'numeric', 
         </div>
       </div>
       <button type="button" class="btn" data-rechner-original hidden>Originalmenge</button>
-      {r.skalier_hinweis && <p class="rechner__hinweis" data-skalier-hinweis hidden>{r.skalier_hinweis}</p>}
+      {r.skalier_hinweis && <p class="rechner__hinweis" data-skalier-hinweis hidden>{sz(r.skalier_hinweis)}</p>}
     </div>
     {r.zutaten.map((g) => (
       <div class="zutaten__gruppe">
@@ -91,7 +91,7 @@ const aufgenommen = r.aufgenommen.toLocaleDateString('de-DE', { day: 'numeric', 
       </div>
     ))}
     {hatLoeffel && (
-      <p class="loeffel-legende">Löffelangaben sind gestrichene Messlöffel: 1 TL = 5 ml, 1 EL = 15 ml. Besteck-Löffel sind oft kleiner oder größer, darum steht das Gewicht dahinter. Eine Prise ist so viel, wie zwischen Daumen und Zeigefinger passt.</p>
+      <p class="loeffel-legende">Löffelangaben sind gestrichene Messlöffel: 1&nbsp;TL = 5&nbsp;ml, 1&nbsp;EL = 15&nbsp;ml. Besteck-Löffel sind oft kleiner oder größer, darum steht das Gewicht dahinter. Eine Prise ist so viel, wie zwischen Daumen und Zeigefinger passt.</p>
     )}
   </section>
 
@@ -101,7 +101,7 @@ const aufgenommen = r.aufgenommen.toLocaleDateString('de-DE', { day: 'numeric', 
     <div class="bereit-gruppe">
       <h3>Geräte</h3>
       <ul class="haken-liste">
-        {bereit.geraete.map((g, i) => <li><Haken id={`b-geraet-${i}`}>{g}</Haken></li>)}
+        {bereit.geraete.map((g, i) => <li><Haken id={`b-geraet-${i}`}>{sz(g)}</Haken></li>)}
       </ul>
     </div>
     <div class="bereit-gruppe">
@@ -133,12 +133,12 @@ const aufgenommen = r.aufgenommen.toLocaleDateString('de-DE', { day: 'numeric', 
 
   <section class="abschnitt" id="fertig">
     <h2>Fertig, wenn …</h2>
-    <p class="fertig">{r.fertig_wenn}</p>
+    <p class="fertig">{sz(r.fertig_wenn)}</p>
   </section>
 
   <section class="abschnitt" id="tipps">
     <h2>Tipps &amp; Varianten</h2>
-    {r.tipps.length > 0 ? <ul class="tipps">{r.tipps.map((t) => <li>{t}</li>)}</ul> : <p>Noch keine Tipps notiert.</p>}
+    {r.tipps.length > 0 ? <ul class="tipps">{r.tipps.map((t) => <li>{sz(t)}</li>)}</ul> : <p>Noch keine Tipps notiert.</p>}
   </section>
 
   <section class="abschnitt" id="aufwaermen">
@@ -150,12 +150,12 @@ const aufgenommen = r.aufgenommen.toLocaleDateString('de-DE', { day: 'numeric', 
     {r.aufwaermen && (
       <>
         <div class="methoden">
-          {r.aufwaermen.ofen && <div><h3>Im Ofen (am besten)</h3><p>{r.aufwaermen.ofen}</p></div>}
-          {r.aufwaermen.mikrowelle && <div><h3>In der Mikrowelle</h3><p>{r.aufwaermen.mikrowelle}</p></div>}
-          {r.aufwaermen.herd && <div><h3>Auf dem Herd</h3><p>{r.aufwaermen.herd}</p></div>}
+          {r.aufwaermen.ofen && <div><h3>Im Ofen (am besten)</h3><p>{sz(r.aufwaermen.ofen)}</p></div>}
+          {r.aufwaermen.mikrowelle && <div><h3>In der Mikrowelle</h3><p>{sz(r.aufwaermen.mikrowelle)}</p></div>}
+          {r.aufwaermen.herd && <div><h3>Auf dem Herd</h3><p>{sz(r.aufwaermen.herd)}</p></div>}
         </div>
         {r.aufwaermen.hinweis && (
-          <p class="hinweis hinweis--achtung" data-hinweis-typ="achtung" style="margin-top: var(--space-md)"><Icon name="achtung" /><span>{r.aufwaermen.hinweis}</span></p>
+          <p class="hinweis hinweis--achtung" data-hinweis-typ="achtung" style="margin-top: var(--space-md)"><Icon name="achtung" /><span>{sz(r.aufwaermen.hinweis)}</span></p>
         )}
       </>
     )}
@@ -171,9 +171,9 @@ const aufgenommen = r.aufgenommen.toLocaleDateString('de-DE', { day: 'numeric', 
         <ul class="check-liste">
           {r.koch_check.map((c) => (
             <li>
-              <span class="alt">{c.original}</span>
-              <span class="neu">{c.korrektur}</span>
-              <span class="grund">Warum: {c.grund}</span>
+              <span class="alt">{sz(c.original)}</span>
+              <span class="neu">{sz(c.korrektur)}</span>
+              <span class="grund">Warum: {sz(c.grund)}</span>
             </li>
           ))}
         </ul>
