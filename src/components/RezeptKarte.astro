@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { BEWERTUNG_NAMEN, kategorieName } from '../lib/kategorien';
+import { dauer } from '../lib/format';
+import type { Rezept } from '../lib/schema';
+interface Props { slug: string; rezept: Rezept; }
+const { slug, rezept: r } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<li data-karte={slug}>
+  <a class="karte" href={`${base}rezept/${slug}/`}>
+    <span class="karte__text">
+      <span class="label">{r.kategorien.map(kategorieName).join(', ')}</span>
+      <h3>{r.titel}</h3>
+      <span class="bewertung">
+        <span class="sterne" aria-hidden="true">{'★'.repeat(r.bewertung)}<span class="sterne__leer">{'★'.repeat(4 - r.bewertung)}</span></span>
+        <span>{BEWERTUNG_NAMEN[r.bewertung as 1 | 2 | 3 | 4]}</span>
+        <span class="label">{dauer(r.gesamtzeit)}</span>
+      </span>
+    </span>
+    <span class="karte__bild">
+      {r.foto ? <img src={`${base}${r.foto}`} alt="" width="240" height="240" loading="lazy" /> : <Icon name="teller" />}
+    </span>
+  </a>
+</li>

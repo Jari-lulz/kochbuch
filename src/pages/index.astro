@@ -1,13 +1,12 @@
 ---
----
+import { getCollection } from 'astro:content';
+import Basis from '../layouts/Basis.astro';
+import Uebersicht from '../components/Uebersicht.astro';
 
-<html lang="de">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>Kochbuch</title>
-	</head>
-	<body>
-		<h1>Kochbuch – im Aufbau</h1>
-	</body>
-</html>
+const rezepte = (await getCollection('rezepte')).map((e) => ({ slug: e.id, rezept: e.data }));
+---
+<Basis titel="Kochbuch" beschreibung="Unsere erprobten Lieblingsrezepte, Schritt für Schritt erklärt.">
+  <div class="container">
+    <Uebersicht rezepte={rezepte} />
+  </div>
+</Basis>

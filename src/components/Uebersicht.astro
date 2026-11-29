@@ -1,0 +1,120 @@
+---
+import RezeptKarte from './RezeptKarte.astro';
+import { KATEGORIEN, BEWERTUNG_NAMEN } from '../lib/kategorien';
+import { SCHLAGWORTE } from '../lib/schlagworte';
+import { baueSuchEintrag, filtere } from '../lib/suche';
+import type { Rezept } from '../lib/schema';
+
+interface Props { rezepte: { slug: string; rezept: Rezept }[]; }
+const { rezepte } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const index = rezepte.map(({ slug, rezept }) => baueSuchEintrag(slug, rezept));
+const sortiert = filtere(index, {});
+const nachSlug = new Map(rezepte.map((e) => [e.slug, e.rezept]));
+const belegt = KATEGORIEN.map((k) => ({ ...k, anzahl: rezepte.filter((e) => e.rezept.kategorien.includes(k.slug)).length }))
+  .filter((k) => k.anzahl > 0);
+const neueste = [...rezepte].sort((a, b) => +b.rezept.aufgenommen - +a.rezept.aufgenommen).slice(0, 5);
+const genutzteSchlagworte = SCHLAGWORTE.filter((s) => rezepte.some((e) => e.rezept.schlagworte.includes(s.slug)));
+---
+<div class="uebersicht">
+  <h1>Unsere Lieblingsrezepte</h1>
+  <p class="standfirst" style="margin-top: var(--space-sm)">Alles nachgekocht und für gut befunden, Schritt für Schritt erklärt.</p>
+
+  <form class="suche abschnitt" role="search" data-suche onsubmit="return false">
+    <div class="suche__feld">
+      <label for="suche-q">Rezept oder Zutat suchen</label>
+      <input id="suche-q" type="search" name="q" autocomplete="off" placeholder="z. B. Braten, Knoblauch" />
+    </div>
+    <div class="suche__filter">
+      <div class="suche__feld">
+        <label for="suche-kategorie">Kategorie</label>
+        <select id="suche-kategorie" name="kategorie">
+          <option value="">Alle</option>
+          {belegt.map((k) => <option value={k.slug}>{k.name}</option>)}
+        </select>
+      </div>
+      <div class="suche__feld">
+        <label for="suche-bewertung">Mindestens</label>
+        <select id="suche-bewertung" name="bewertung">
+          <option value="">Alle Bewertungen</option>
+          {([2, 3, 4] as const).map((b) => <option value={b}>{BEWERTUNG_NAMEN[b]}</option>)}
+        </select>
+      </div>
+      {genutzteSchlagworte.length > 0 && (
+        <div class="suche__feld">
+          <label for="suche-schlagwort">Merkmal</label>
+          <select id="suche-schlagwort" name="schlagwort">
+            <option value="">Alle</option>
+            {genutzteSchlagworte.map((s) => <option value={s.slug}>{s.name}</option>)}
+          </select>
+        </div>
+      )}
+    </div>
+  </form>
+
+  <section class="abschnitt" aria-labelledby="treffer-titel">
+    <h2 id="treffer-titel">Alle Rezepte</h2>
+    <ul class="karten" data-karten>
+      {sortiert.map((e) => <RezeptKarte slug={e.slug} rezept={nachSlug.get(e.slug)!} />)}
+    </ul>
+    <p class="leer" data-leer hidden>Kein Rezept gefunden.</p>
+  </section>
+
+  <section class="abschnitt">
+    <h2>Kategorien</h2>
+    <ul class="kacheln">
+      {belegt.map((k) => (
+        <li><a href={`${base}kategorie/${k.slug}/`}>{k.name} <span class="anzahl">{k.anzahl} {k.anzahl === 1 ? 'Rezept' : 'Rezepte'}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  {rezepte.length > 5 && (
+    <section class="abschnitt">
+      <h2>Zuletzt aufgenommen</h2>
+      <ul class="karten">{neueste.map((e) => <RezeptKarte slug={e.slug} rezept={e.rezept} />)}</ul>
+    </section>
+  )}
+
+  <script type="application/json" id="suchindex" set:html={JSON.stringify(index)} />
+</div>
+
+<script>
+  import { filtere, type SuchEintrag } from '../lib/suche';
+
+  const indexEl = document.getElementById('suchindex');
+  const form = document.querySelector<HTMLFormElement>('[data-suche]');
+  const liste = document.querySelector<HTMLElement>('[data-karten]');
+  if (indexEl && form && liste) {
+    const index = JSON.parse(indexEl.textContent ?? '[]') as SuchEintrag[];
+    const leer = document.querySelector<HTMLElement>('[data-leer]');
+    const titel = document.getElementById('treffer-titel');
+    const felder = ['q', 'kategorie', 'bewertung', 'schlagwort'];
+    const params = new URLSearchParams(location.search);
+    for (const f of felder) {
+      const el = form.elements.namedItem(f) as HTMLInputElement | HTMLSelectElement | null;
+      if (el && params.get(f)) el.value = params.get(f)!;
+    }
+    const anwenden = () => {
+      const wert = (f: string) => (form.elements.namedItem(f) as HTMLInputElement | null)?.value ?? '';
+      const treffer = filtere(index, {
+        q: wert('q'),
+        kategorie: wert('kategorie') || undefined,
+        minBewertung: Number(wert('bewertung')) || undefined,
+        schlagwort: wert('schlagwort') || undefined,
+      });
+      const karten = new Map([...liste.querySelectorAll<HTMLElement>('[data-karte]')].map((k) => [k.dataset.karte!, k]));
+      karten.forEach((k) => { k.hidden = true; });
+      treffer.forEach((t) => { const k = karten.get(t.slug); if (k) { k.hidden = false; liste.append(k); } });
+      if (leer) leer.hidden = treffer.length > 0;
+      const gefiltert = felder.some((f) => wert(f));
+      if (titel) titel.textContent = gefiltert ? `${treffer.length} ${treffer.length === 1 ? 'Treffer' : 'Treffer'}` : 'Alle Rezepte';
+      const url = new URL(location.href);
+      felder.forEach((f) => { if (wert(f)) url.searchParams.set(f, wert(f)); else url.searchParams.delete(f); });
+      history.replaceState(null, '', url);
+    };
+    form.addEventListener('input', anwenden);
+    form.addEventListener('change', anwenden);
+    anwenden();
+  }
+</script>

@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Basis from '../../layouts/Basis.astro';
+import RezeptKarte from '../../components/RezeptKarte.astro';
+import { KATEGORIEN } from '../../lib/kategorien';
+import { filtere, baueSuchEintrag } from '../../lib/suche';
+
+export async function getStaticPaths() {
+  const rezepte = await getCollection('rezepte');
+  return KATEGORIEN.filter((k) => rezepte.some((e) => e.data.kategorien.includes(k.slug))).map((k) => ({
+    params: { slug: k.slug },
+    props: {
+      name: k.name,
+      rezepte: rezepte.filter((e) => e.data.kategorien.includes(k.slug)).map((e) => ({ slug: e.id, rezept: e.data })),
+    },
+  }));
+}
+const { name, rezepte } = Astro.props;
+const { slug } = Astro.params;
+const reihenfolge = filtere(rezepte.map((e) => baueSuchEintrag(e.slug, e.rezept)), {}).map((e) => e.slug);
+const sortiert = reihenfolge.map((s) => rezepte.find((e) => e.slug === s)!);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Basis titel={name} beschreibung={`${name}: unsere erprobten Rezepte.`} bild={`og/${slug}.png`}>
+  <div class="container">
+    <p><a class="label" href={base}>Alle Rezepte</a></p>
+    <h1 style="margin-top: var(--space-sm)">{name}</h1>
+    <section class="abschnitt">
+      <h2>{sortiert.length} {sortiert.length === 1 ? 'Rezept' : 'Rezepte'}</h2>
+      <ul class="karten">{sortiert.map((e) => <RezeptKarte slug={e.slug} rezept={e.rezept} />)}</ul>
+    </section>
+  </div>
+</Basis>
